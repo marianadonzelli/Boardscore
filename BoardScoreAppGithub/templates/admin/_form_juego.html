@@ -1,0 +1,54 @@
+{# Formulario del catálogo. Se usa para "Nuevo" (prefijo = "nuevo-juego", juego = None)
+   y para "Editar" (prefijo = "editar-juego", juego = el juego elegido).
+   Si se vuelve con errores, se muestran los datos que se habían escrito (datos). #}
+{% if datos and datos.get("juego_id", "0") == (juego.id|string if juego else "0") %}
+    {% set valores = datos %}
+{% elif juego %}
+    {% set valores = {"nombre": juego.nombre, "descripcion": juego.descripcion or "", "imagen": juego.imagen or "", "modo": "fichas" if juego.con_fichas else "podio", "visibilidad": "visible" if juego.visible else "oculto"} %}
+{% else %}
+    {% set valores = {} %}
+{% endif %}
+{% if datos and datos.get("juego_id", "0") == (juego.id|string if juego else "0") %}
+    {% set mis_errores = errores %}
+{% else %}
+    {% set mis_errores = {} %}
+{% endif %}
+<form id="form-{{ prefijo }}" action="{{ url_for('admin_guardar_juego') }}" method="POST" novalidate>
+    <input type="hidden" name="juego_id" value="{{ juego.id if juego else 0 }}">
+    <div class="form-grid">
+        <div class="form-box">
+            <label for="{{ prefijo }}-nombre">Nombre del Juego</label>
+            <input type="text" id="{{ prefijo }}-nombre" name="nombre" value="{{ valores.get('nombre', '') }}" placeholder="Ej: Chinchón">
+            <p id="error-{{ prefijo }}-nombre" class="mensaje-error">{{ mis_errores.get('nombre', '') }}</p>
+        </div>
+        <div class="form-box">
+            <label for="{{ prefijo }}-modo">Modo de Juego</label>
+            <select id="{{ prefijo }}-modo" name="modo">
+                <option value="podio" {% if valores.get('modo') != 'fichas' %}selected{% endif %}>🏆 Modo Podio (puntos por puesto)</option>
+                <option value="fichas" {% if valores.get('modo') == 'fichas' %}selected{% endif %}>🎰 Modo Fichas (fichas y pozo)</option>
+            </select>
+        </div>
+        <div class="form-box full">
+            <label for="{{ prefijo }}-descripcion">Descripción / Reglas Breves</label>
+            <textarea class="custom-textarea" id="{{ prefijo }}-descripcion" name="descripcion" rows="3" placeholder="Explicá en pocas palabras cómo se juega...">{{ valores.get('descripcion', '') }}</textarea>
+            <p id="error-{{ prefijo }}-descripcion" class="mensaje-error">{{ mis_errores.get('descripcion', '') }}</p>
+        </div>
+        <div class="form-box">
+            <label for="{{ prefijo }}-imagen">Imagen (URL, opcional)</label>
+            <input type="text" id="{{ prefijo }}-imagen" name="imagen" value="{{ valores.get('imagen', '') }}" placeholder="https://...">
+            <p id="error-{{ prefijo }}-imagen" class="mensaje-error">{{ mis_errores.get('imagen', '') }}</p>
+        </div>
+        <div class="form-box">
+            <label for="{{ prefijo }}-visibilidad">Visibilidad</label>
+            <select id="{{ prefijo }}-visibilidad" name="visibilidad">
+                <option value="visible" {% if valores.get('visibilidad') != 'oculto' %}selected{% endif %}>Visible para los usuarios</option>
+                <option value="oculto" {% if valores.get('visibilidad') == 'oculto' %}selected{% endif %}>Oculto (solo lo ve el admin)</option>
+            </select>
+        </div>
+    </div>
+    <p class="form-hint">Los valores de las fichas los elige el anfitrión en Configuración de Fichas, antes de empezar cada partida.</p>
+    <div class="form-buttons">
+        <a href="{{ url_for('admin_juegos') }}" class="btn-casino btn-secundario">CANCELAR</a>
+        <button type="submit" class="btn-casino btn-bordeaux">{% if juego %}GUARDAR CAMBIOS{% else %}AGREGAR AL CATÁLOGO{% endif %}</button>
+    </div>
+</form>

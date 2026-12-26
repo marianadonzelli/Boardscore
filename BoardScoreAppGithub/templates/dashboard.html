@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Lobby de Torneos</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+
+</head>
+<body>
+
+
+     
+    {% set activo = "lobby" %}
+    {% include "_menu.html" %}
+
+        
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Lobby Central de Torneos</h1>
+                    <p style="color: var(--text-nav); margin-top: 6px;">Elegí una mesa presencial activa o configurá una nueva instancia.</p>
+                </div>
+            </div>
+
+            
+            <div class="dashboard-grid">
+
+                
+                <div class="card-panel">
+                    <h2>⚙️ Crear Nueva Mesa</h2>
+                    <p style="font-size: 0.88rem; margin-bottom: 25px; color: var(--text-nav);">Iniciá una mesa presencial nueva. Vas a poder sumar participantes y configurar todo en el siguiente paso.</p>
+                    <form id="form-crear-sala" action="{{ url_for('crear_sala_ruta') }}" method="POST" novalidate>
+                        <div class="form-box">
+                            <label for="nombre-sala">Nombre Identificador de la Sala</label>
+                            <input type="text" id="nombre-sala" name="nombre-sala" placeholder="Ej: Revancha Sabatina de Estrategia" value="{{ datos.get('nombre-sala', '') }}">
+                            <p id="error-nombre-sala" class="mensaje-error">{{ errores.get('nombre', '') }}</p>
+                        </div>
+                        <button type="submit" class="btn-casino btn-bordeaux">CREAR MESA</button>
+                    </form>
+                </div>
+
+                
+                <div class="card-panel">
+                    <h2>🔑 Unirse a una Sala</h2>
+                    <p style="font-size: 0.88rem; margin-bottom: 25px; color: var(--text-nav);">Ingresá el código que te compartió el anfitrión al crear la mesa para sumarte a la partida.</p>
+                    <form id="form-unirse-sala" action="{{ url_for('unirse_sala') }}" method="POST" novalidate>
+                        <div class="form-box">
+                            <label for="codigo-sala">Código de la Sala</label>
+                            <input type="text" id="codigo-sala" name="codigo-sala" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Ej: 482915" style="letter-spacing: 0.1em;" value="{{ datos.get('codigo-sala', '') }}">
+                            <p id="error-codigo-sala" class="mensaje-error">{{ errores.get('codigo', '') }}</p>
+                        </div>
+                        <button type="submit" class="btn-casino btn-bordeaux">UNIRME A LA MESA</button>
+                    </form>
+                </div>
+
+            </div>
+            
+        </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    
+</body>
+</html>

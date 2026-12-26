@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Mi Biblioteca</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        /* Tabs CSS-only */
+        .tab-radio {
+            display: none;
+        }
+
+        .biblioteca-subnav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .pestañas-filtros {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
+            width: 100%;
+        }
+
+        .btn-tab {
+            background: none;
+            border: none;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-nav);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tab:hover {
+            color: var(--text-pure);
+        }
+
+        /* El tab asociado al radio checked tiene estilo activo */
+        #tab-todos:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="todos"],
+        #tab-fichas:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="fichas"],
+        #tab-favs:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="favs"],
+        #tab-creados:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="creados"] {
+            color: var(--brand-bordeaux);
+            border-bottom-color: var(--brand-bordeaux);
+        }
+
+        /* Sectores de contenido */
+        .biblioteca-sector {
+            display: none;
+        }
+
+        #tab-favs:checked ~ #sector-favs,
+        #tab-creados:checked ~ #sector-creados,
+        #tab-fichas:checked ~ #sector-fichas,
+        #tab-todos:checked ~ #sector-todos,
+        #tab-nuevo:checked ~ #sector-nuevo {
+            display: block;
+        }
+
+        .game-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .picker-search {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px 18px;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            color: var(--text-pure);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            margin-bottom: 25px;
+        }
+
+        /* Mensaje cuando el buscador no encuentra nada */
+        .empty-search-msg {
+            display: none;
+            color: var(--text-nav);
+            font-size: 0.9rem;
+            padding: 10px 0 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL UNIFICADA -->
+        {% set activo = "biblioteca" %}
+    {% include "_menu.html" %}
+
+        <!-- ESPACIO DE TRABAJO PRINCIPAL (BIBLIOTECA) -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Mi Biblioteca de Juegos</h1>
+                    <p style="color: var(--text-nav); margin-top: 6px;">Gestioná tus juegos preferidos o elegí uno para arrancar una partida en tu sala.</p>
+                </div>
+                <div class="live-badge" style="background: rgba(217, 119, 6, 0.1); border-color: var(--gold); color: var(--gold);">
+                    🥇 Sistema de Puntos Estándar
+                </div>
+            </div>
+
+            {% if mensaje %}<p style="color: var(--neon-green); margin-bottom: 20px;">{{ mensaje }}</p>{% endif %}
+            <!-- TABS CONTAINER -->
+            <div class="tabs-container">
+                <!-- Radios ocultos para controlar qué tab está activo -->
+                <input type="radio" id="tab-todos" name="biblio-tabs" class="tab-radio" {% if not errores %}checked{% endif %}>
+                <input type="radio" id="tab-fichas" name="biblio-tabs" class="tab-radio">
+                <input type="radio" id="tab-favs" name="biblio-tabs" class="tab-radio">
+                <input type="radio" id="tab-creados" name="biblio-tabs" class="tab-radio">
+                <input type="radio" id="tab-nuevo" name="biblio-tabs" class="tab-radio" {% if errores %}checked{% endif %}>
+
+                <!-- Botones de tabs -->
+                <div class="biblioteca-subnav">
+                    <div class="pestañas-filtros">
+                        <label for="tab-todos" class="btn-tab" data-tab="todos">📚 TODOS LOS JUEGOS</label>
+                        <label for="tab-fichas" class="btn-tab" data-tab="fichas">🎰 JUEGOS CON FICHAS</label>
+                        <label for="tab-favs" class="btn-tab" data-tab="favs">⭐ MIS FAVORITOS</label>
+                        <label for="tab-creados" class="btn-tab" data-tab="creados">🛠️ CREADOS POR MÍ</label>
+                    </div>
+                    <label for="tab-nuevo" class="btn-action-crear">＋ DISEÑAR NUEVO JUEGO</label>
+                </div>
+
+                <!-- SECTOR 1: FAVORITOS -->
+                <div id="sector-favs" class="biblioteca-sector">
+                    <h2 style="margin-bottom: 20px;">Tus Preferidos para Jugar</h2>
+                    <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                    <div class="casino-grid">
+                        {% if biblioteca.favs %}
+                        {% for juego in biblioteca.favs %}
+                        {% include "_tarjeta_juego.html" %}
+                        {% endfor %}
+                        {% else %}
+                        <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                        {% endif %}
+                    </div>
+                    <p class="empty-search-msg">No encontramos ningún juego con ese nombre.</p>
+                </div>
+
+                <!-- SECTOR 2: CREADOS POR MÍ -->
+                <div id="sector-creados" class="biblioteca-sector">
+                    <h2 style="margin-bottom: 20px;">Tus Creaciones Personalizadas</h2>
+                    <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                    <div class="casino-grid">
+                        {% if biblioteca.creados %}
+                        {% for juego in biblioteca.creados %}
+                        {% include "_tarjeta_juego.html" %}
+                        {% endfor %}
+                        {% else %}
+                        <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                        {% endif %}
+                    </div>
+                    <p class="empty-search-msg">No encontramos ningún juego con ese nombre.</p>
+                </div>
+
+                <!-- SECTOR 3: JUEGOS CON FICHAS -->
+                <div id="sector-fichas" class="biblioteca-sector">
+                    <h2 style="margin-bottom: 20px;">Juegos con Fichas</h2>
+                    <p style="font-size: 0.88rem; margin-bottom: 25px; color: var(--text-nav);">Al elegir uno de estos juegos, vas a configurar el valor y la cantidad de fichas por jugador antes de arrancar.</p>
+                    <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                    <div class="casino-grid">
+                        {% if biblioteca.fichas %}
+                        {% for juego in biblioteca.fichas %}
+                        {% include "_tarjeta_juego.html" %}
+                        {% endfor %}
+                        {% else %}
+                        <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                        {% endif %}
+                    </div>
+                    <p class="empty-search-msg">No encontramos ningún juego con ese nombre.</p>
+                </div>
+
+                <!-- SECTOR 4: TODOS LOS JUEGOS -->
+                <div id="sector-todos" class="biblioteca-sector">
+                    <h2 style="margin-bottom: 20px;">Todos los Juegos</h2>
+                    <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                    <div class="casino-grid">
+                        {% if biblioteca.todos %}
+                        {% for juego in biblioteca.todos %}
+                        {% include "_tarjeta_juego.html" %}
+                        {% endfor %}
+                        {% else %}
+                        <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                        {% endif %}
+                    </div>
+                    <p class="empty-search-msg">No encontramos ningún juego con ese nombre.</p>
+                </div>
+
+                <!-- SECTOR 5: FORMULARIO NUEVO JUEGO -->
+                <div id="sector-nuevo" class="biblioteca-sector">
+                    <div class="card-panel" style="max-width: 580px; margin-top: 20px;">
+                        <h2>🛠️ Diseñar Juego Personalizado</h2>
+                        <p style="font-size: 0.88rem; margin-bottom: 25px; color: var(--text-nav);">
+                            Cargá la información de tu juego. Al guardarse, se integrará de forma automática al sistema de puntos unificado de BoardScore.
+                        </p>
+
+                        <form id="form-nuevo-juego" action="{{ url_for('nuevo_juego_usuario') }}" method="POST" novalidate>
+                            <div class="form-box">
+                                <label for="nombre-juego">Nombre del Juego</label>
+                                <input type="text" id="nombre-juego" name="nombre" placeholder="Ej: Catán Casero o Generala Nocturna" value="{{ datos.get('nombre', '') }}">
+                                <p id="error-nombre-juego" class="mensaje-error">{{ errores.get('nombre', '') }}</p>
+                            </div>
+
+                            <div class="form-box">
+                                <label for="descripcion-juego">Descripción / Reglas Breves de la Mesa</label>
+                                <textarea class="custom-textarea" id="descripcion-juego" name="descripcion" rows="4" placeholder="Explicá brevemente a tus amigos cómo se ganan los puntos en este juego...">{{ datos.get('descripcion', '') }}</textarea>
+                                <p id="contador-descripcion" style="font-size: 0.8rem; text-align: right; margin-top: 4px;"></p>
+                                <p id="error-descripcion-juego" class="mensaje-error">{{ errores.get('descripcion', '') }}</p>
+                            </div>
+
+                            <div class="form-box">
+                                <label for="imagen-juego">Imagen Ilustrativa (URL, opcional)</label>
+                                <input type="text" id="imagen-juego" name="imagen" placeholder="https://..." value="{{ datos.get('imagen', '') }}">
+                                <p id="error-imagen-juego" class="mensaje-error">{{ errores.get('imagen', '') }}</p>
+                            </div>
+
+                            <div style="display: flex; gap: 15px; margin-top: 10px;">
+                                <label for="tab-todos" class="btn-casino" style="background-color: var(--bg-elevated); color: var(--text-pure); width: auto;">CANCELAR</label>
+                                <button type="submit" class="btn-casino btn-bordeaux">GUARDAR EN MI BIBLIOTECA</button>
+                            </div>
+                            <p id="mensaje-nuevo-juego" style="color: var(--neon-green); font-size: 0.9rem; margin-top: 12px; min-height: 1em;"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/buscador.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/nuevo-juego.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{# Tarjeta de un juego. Se usa con {% include %} dentro de un {% for juego in ... %}.
+   Si existe la variable "sala", la tarjeta sirve para elegir el juego de la ronda;
+   si no, es la tarjeta de la biblioteca, con el botón para marcar favorito. #}
+<div class="game-card" {% if sala %}data-juego="{{ juego.id }}"{% endif %}>
+    <div class="game-thumbnail" style="{% if juego.con_fichas %}background: linear-gradient(135deg, #7c2d12 0%, #1a0f0a 100%);{% elif juego.es_mio %}background: linear-gradient(135deg, #1e3a8a 0%, #0d1b3e 100%);{% else %}background: linear-gradient(135deg, #0d223f 0%, #031124 100%);{% endif %}">
+        <div class="status-text" {% if juego.nombre_largo %}style="font-size: 1.2rem;"{% endif %}>{{ juego.nombre_corto }}</div>
+        {% if juego.es_mio and juego.estado_revision != 'aprobado' %}
+        <div class="status-badge" style="color: var(--text-nav); text-transform: uppercase;">{{ juego.estado_revision }}</div>
+        {% elif juego.con_fichas %}
+        <div class="status-badge" style="color: var(--gold);">FICHAS</div>
+        {% elif juego.es_favorito %}
+        <div class="status-badge" style="color: var(--gold);">FAV</div>
+        {% else %}
+        <div class="status-badge" style="color: var(--neon-green);">MODO PUNTOS</div>
+        {% endif %}
+    </div>
+    <div class="game-info">
+        <h3>{{ juego.nombre }}</h3>
+        <p>{% if juego.es_mio %}Creado por vos | {% endif %}{{ juego.descripcion or "Sin descripción." }}</p>
+        {% if not sala and juego.estado_revision == 'aprobado' and juego.visible %}
+        <form action="{{ url_for('favorito', juego_id=juego.id) }}" method="POST" style="margin-top: 12px;">
+            <button type="submit" class="btn-favorito">{% if juego.es_favorito %}★ Quitar de favoritos{% else %}☆ Agregar a favoritos{% endif %}</button>
+        </form>
+        {% endif %}
+    </div>
+</div>

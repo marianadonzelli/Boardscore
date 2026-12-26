@@ -1,0 +1,54 @@
+{# Podio y resto de participantes: lo usan la pantalla del anfitrión y la del jugador. #}
+<div class="lower-grid">
+    <div class="card-panel">
+        <h2 style="margin-bottom: 10px;">🏆 Podio</h2>
+        <div class="podium-container">
+            {% for puesto, clase, medalla in [(2, "podium-2nd", "🥈"), (1, "podium-1st", "🥇"), (3, "podium-3rd", "🥉")] %}
+            <div class="podium-position {{ clase }}">
+                <div class="podium-box">
+                    <div class="podium-medal">{{ medalla }}</div>
+                    <div class="podium-rank">{{ puesto }}° Lugar</div>
+                    {# Si hay empate, Python ya unió los nombres: "valen y sofi". #}
+                    <div class="podium-name">{{ primeros[puesto] }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card-panel">
+        <h2 style="margin-bottom: 20px;">📋 Resto de Participantes</h2>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Posición</th>
+                    <th>Nombre</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if resto %}
+                {% for jugador in resto %}
+                <tr>
+                    <td><span class="position-badge">{% if jugador.posicion %}{{ jugador.posicion }}°{% else %}–{% endif %}</span></td>
+                    <td>{{ jugador.emoji }} {{ jugador.usuario }}</td>
+                    {% if jugador.posicion == 0 %}
+                    <td style="color: var(--text-nav);">🚪 Abandonó (0 puntos)</td>
+                    {% elif jugador.posicion and partida.confirmada %}
+                    <td style="color: var(--neon-green);">✓ Confirmado</td>
+                    {% elif jugador.posicion %}
+                    <td style="color: #60a5fa;">📝 Cargado</td>
+                    {% else %}
+                    <td style="color: var(--gold);">⏳ Pendiente</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="3" style="color: var(--text-nav);">No hay más participantes.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>

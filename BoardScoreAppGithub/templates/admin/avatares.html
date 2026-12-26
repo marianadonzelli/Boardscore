@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Avatares</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL DEL ADMIN -->
+        {% set activo = "avatares" %}
+        {% include "admin/_menu_admin.html" %}
+
+        <!-- ESPACIO DE TRABAJO -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Avatares</h1>
+                    <p class="page-subtitle">Los íconos que los jugadores pueden elegir en Mi Perfil.</p>
+                </div>
+            </div>
+
+            <div class="stack">
+
+                <!-- AVATARES DISPONIBLES -->
+                <div class="card-panel">
+                    <h2>😀 Avatares Disponibles</h2>
+                    <div class="emoji-grid" id="grid-avatares">
+                        {% for avatar in avatares %}
+                        <div class="emoji-tile {% if not avatar.activo %}off{% endif %}" data-emoji="{{ avatar.emoji }}">
+                            <div class="emoji-big">{{ avatar.emoji }}</div>
+                            <div class="emoji-name">{{ avatar.nombre }}</div>
+                            {% if avatar.id == predeterminado_id %}
+                            <span class="pill pill-warn">Predeterminado</span>
+                            {% else %}
+                            <form class="form-estado-avatar" action="{{ url_for('admin_estado_avatar', avatar_id=avatar.id) }}" method="POST" data-emoji="{{ avatar.emoji }}" data-nombre="{{ avatar.nombre }}">
+                                <input type="hidden" name="nombre" value="{{ avatar.nombre }}">
+                                {% if avatar.activo %}
+                                <span class="pill pill-ok estado-avatar">Activo</span>
+                                <input type="hidden" name="accion" value="desactivar">
+                                <button type="submit" class="btn-mini btn-mini-danger btn-estado-avatar">Desactivar</button>
+                                {% else %}
+                                <span class="pill pill-off estado-avatar">Desactivado</span>
+                                <input type="hidden" name="accion" value="activar">
+                                <button type="submit" class="btn-mini btn-mini-ok btn-estado-avatar">Activar</button>
+                                {% endif %}
+                            </form>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <p class="form-hint section-gap">El predeterminado es el que reciben los jugadores nuevos y no se puede desactivar. Si desactivás un avatar, quien ya lo tenía pasa al predeterminado.</p>
+                </div>
+
+                <!-- AGREGAR AVATAR -->
+                <div class="card-panel" style="max-width: 640px;">
+                    <h2>➕ Agregar Avatar</h2>
+                    <form id="form-avatar" action="{{ url_for('admin_avatares') }}" method="POST" novalidate>
+                        <div class="form-grid">
+                            <div class="form-box">
+                                <label for="avatar-emoji">Emoji</label>
+                                <input type="text" id="avatar-emoji" name="emoji" maxlength="4" placeholder="Ej: 🐉" value="{{ datos.get('emoji', '') }}">
+                                <p id="error-avatar-emoji" class="mensaje-error">{{ errores.get('emoji', '') }}</p>
+                            </div>
+                            <div class="form-box">
+                                <label for="avatar-nombre">Nombre</label>
+                                <input type="text" id="avatar-nombre" name="nombre" placeholder="Ej: Dragón" value="{{ datos.get('nombre', '') }}">
+                                <p id="error-avatar-nombre" class="mensaje-error">{{ errores.get('nombre', '') }}</p>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-casino btn-bordeaux">AGREGAR AVATAR</button>
+                        <p id="mensaje-avatar" class="form-hint mensaje-temporal" style="color: var(--neon-green);">{{ mensaje }}</p>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin/js/comun.js') }}"></script>
+    <script src="{{ url_for('static', filename='admin/js/avatares.js') }}"></script>
+
+</body>
+</html>

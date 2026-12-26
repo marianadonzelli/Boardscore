@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Sala en Espera</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        /* El action-bar pasa a columna para poder mostrar dos botones, uno debajo del otro */
+        .action-bar {
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-bar .btn-casino {
+            max-width: 320px;
+        }
+
+        .btn-terminar-torneo {
+            background-color: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-nav);
+        }
+
+        
+        .btn-terminar-torneo:hover {
+            border-color: var(--brand-bordeaux);
+            color: var(--brand-bordeaux);
+        }
+
+        /* El botón de terminar está dentro de un formulario (POST a Flask). */
+        .action-bar form {
+            width: 100%;
+            max-width: 320px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="brand-title">BOARD<span>SCORE</span></div>
+        <div class="topbar-actions">
+            <button type="button" id="btn-actualizar" class="btn-topbar">🔄 Actualizar</button>
+            <form id="form-salir-sala" action="{{ url_for('salir_sala', sala_id=sala.id) }}" method="POST">
+                <button type="submit" class="btn-topbar">✕ Salir de la sala</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="sala-grid">
+
+            <!-- CÓDIGO DE LA SALA -->
+            <div class="card-panel">
+                <h2>🔑 Código de Sala</h2>
+                <p style="font-size: 0.88rem; margin-bottom: 20px; color: var(--text-nav);">Compartí este código para que se unan.</p>
+                <div class="codigo-display">
+                    <div class="codigo-grande" id="codigo-sala">{{ sala.codigo }}</div>
+                    <div class="codigo-subtext">{{ sala.nombre }}</div>
+                </div>
+                <button type="button" id="btn-copiar-codigo" class="btn-copiar">📋 COPIAR CÓDIGO</button>
+            </div>
+
+            <!-- PARTICIPANTES -->
+            <div class="card-panel">
+                <h2>👥 Participantes ({{ cantidad_participantes }})</h2>
+                <p style="font-size: 0.88rem; margin-bottom: 20px; color: var(--text-nav);">{% if cantidad_participantes > 1 %}Todos listos para arrancar.{% else %}Esperando que se sumen jugadores con el código.{% endif %}</p>
+                <div class="participantes-list">
+                    {% for participante in participantes %}
+                    <div class="participante-row">
+                        <div class="participante-nombre">
+                            <div class="avatar-mini" style="background-color: var(--bg-elevated);">{{ participante.emoji }}</div>
+                            {% if participante.es_anfitrion %}👑 Vos (Anfitrión){% else %}{{ participante.usuario }}{% endif %}
+                        </div>
+                        <div class="badge-presente">PRESENTE</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+        </div>
+    </div>
+
+    {% if mensaje %}
+    <p class="mensaje-error {% if mensaje.startswith('✓') %}mensaje-exito{% endif %}" style="text-align: center; margin-top: 20px;">{{ mensaje }}</p>
+    {% elif partida %}
+    <p style="text-align: center; margin-top: 20px; color: var(--text-nav); font-size: 0.9rem;">Para elegir otro juego o terminar el torneo, primero guardá los resultados de {{ partida.juego }} en el podio.</p>
+    {% endif %}
+
+    <div class="action-bar">
+        {% if partida %}
+            {% if partida.con_fichas %}
+            <a href="{{ url_for('juego_fichas', partida_id=partida.id) }}" class="btn-casino btn-bordeaux" style="text-transform: uppercase;">🎰 VOLVER A {{ partida.juego }}</a>
+            {% else %}
+            <a href="{{ url_for('podio', partida_id=partida.id) }}" class="btn-casino btn-bordeaux">🏆 VOLVER AL PODIO</a>
+            {% endif %}
+        {% else %}
+        <a href="{{ url_for('elegir_juego', sala_id=sala.id) }}" class="btn-casino btn-bordeaux">🎲 ELEGIR JUEGO</a>
+        {% endif %}
+        <form id="form-terminar-torneo" action="{{ url_for('terminar_torneo', sala_id=sala.id) }}" method="POST">
+            <button type="submit" class="btn-casino btn-terminar-torneo" {% if partida %}disabled style="opacity: 0.4; cursor: not-allowed;"{% endif %}>🏁 TERMINAR TORNEO</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/sala-espera.js') }}"></script>
+
+
+</body>
+</html>

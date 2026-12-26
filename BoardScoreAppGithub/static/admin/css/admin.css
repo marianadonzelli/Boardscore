@@ -1,0 +1,686 @@
+/* ============================================================
+   BOARDSCORE ADMIN - ESTILOS EXTRA DEL PANEL
+   Se carga DESPUÉS de styles.css y usa sus mismas variables
+   (--brand-bordeaux, --gold, --neon-green, --bg-surface, etc.),
+   así el panel se ve igual que la app de usuario.
+   ============================================================ */
+
+
+/* SECCIÓN 1: SIDEBAR DEL ADMIN
+   Tiene más links que la de usuario, así que va más compacta */
+.sidebar-admin {
+    overflow-y: auto;
+}
+
+.sidebar-admin .brand-title {
+    margin-bottom: 35px;
+}
+
+.admin-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    vertical-align: middle;
+}
+
+.sidebar-admin ul {
+    gap: 6px;
+    margin-bottom: 30px;
+}
+
+.sidebar-admin ul li a {
+    padding: 10px 14px;
+}
+
+
+/* SECCIÓN 2: TEXTOS GENERALES */
+.page-subtitle {
+    color: var(--text-nav);
+    margin-top: 6px;
+}
+
+.form-hint {
+    font-size: 0.8rem;
+    color: var(--text-nav);
+    margin-top: 6px;
+}
+
+.section-gap {
+    margin-top: 35px;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+
+/* SECCIÓN 3: TARJETAS DE NÚMEROS (inicio) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--brand-bordeaux);
+    border-radius: var(--radius-premium);
+    padding: 26px 28px;
+    box-shadow: var(--shadow-deep);
+}
+
+.stat-card.stat-green { border-top-color: var(--neon-green); }
+.stat-card.stat-gold  { border-top-color: var(--gold); }
+.stat-card.stat-navy  { border-top-color: var(--brand-navy); }
+
+.stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-nav);
+}
+
+.stat-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-pure);
+    margin: 8px 0 4px;
+}
+
+.stat-note {
+    font-size: 0.8rem;
+    color: var(--text-nav);
+}
+
+
+/* SECCIÓN 4: ETIQUETAS DE ESTADO (pills) */
+.pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-nav);
+    white-space: nowrap;
+}
+
+.pill-ok {
+    background-color: rgba(16, 185, 129, 0.1);
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+}
+
+.pill-warn {
+    background-color: rgba(217, 119, 6, 0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.pill-danger {
+    background-color: rgba(229, 9, 20, 0.1);
+    border-color: var(--brand-bordeaux);
+    color: var(--brand-bordeaux);
+}
+
+.pill-off {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text-nav);
+}
+
+
+/* SECCIÓN 5: BOTONES CHICOS (acciones dentro de tablas y tarjetas) */
+.btn-mini {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-nav);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition-smooth);
+}
+
+.btn-mini:hover {
+    color: var(--text-pure);
+    border-color: var(--text-nav);
+}
+
+.btn-mini-ok:hover {
+    color: var(--neon-green);
+    border-color: var(--neon-green);
+}
+
+.btn-mini-danger:hover {
+    color: var(--brand-bordeaux);
+    border-color: var(--brand-bordeaux);
+}
+
+.btn-mini-primary {
+    background-color: var(--brand-bordeaux);
+    border-color: var(--brand-bordeaux);
+    color: var(--text-pure);
+}
+
+.btn-mini-primary:hover {
+    background-color: var(--brand-bordeaux-hover);
+    color: var(--text-pure);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-secundario {
+    background-color: var(--bg-elevated);
+    color: var(--text-pure);
+}
+
+.btn-secundario:hover {
+    background-color: var(--bg-main);
+}
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.form-buttons.section-gap {
+    margin-top: 35px;
+}
+
+
+/* SECCIÓN 6: TABLAS */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.stats-table {
+    font-size: 0.9rem;
+}
+
+.stats-table th {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-nav);
+    white-space: nowrap;
+}
+
+.stats-table td {
+    color: var(--text-pure);
+}
+
+.stats-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.td-muted {
+    color: var(--text-nav) !important;
+    font-size: 0.85rem;
+}
+
+.cell-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.codigo-mini {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--brand-bordeaux);
+}
+
+
+/* SECCIÓN 7: FORMULARIOS DEL ADMIN */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 25px;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+.search-admin {
+    max-width: 400px;
+    margin-bottom: 10px;
+}
+
+/* Fichas por defecto en el formulario de juego (reusa .chip-setting-card de styles.css) */
+.chips-container.chips-admin {
+    margin-top: 15px;
+    margin-bottom: 25px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+
+/* SECCIÓN 8: AVISO INFORMATIVO */
+.info-note {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background-color: rgba(217, 119, 6, 0.06);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-premium);
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    color: var(--text-nav);
+    margin-bottom: 30px;
+}
+
+
+/* SECCIÓN 9: CATÁLOGO DE JUEGOS (reusa .game-card de styles.css) */
+.game-card.game-oculto {
+    opacity: 0.6;
+}
+
+.game-card.game-oculto .game-thumbnail {
+    background: linear-gradient(135deg, #1a1f2b 0%, #07090f 100%);
+}
+
+.thumb-fichas {
+    background: linear-gradient(135deg, #7c2d12 0%, #1a0f0a 100%) !important;
+}
+
+.thumb-custom {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0d1b3e 100%) !important;
+}
+
+.status-badge-left {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.game-card .actions {
+    margin-top: 16px;
+}
+
+.game-card.no-hover {
+    cursor: default;
+}
+
+
+/* SECCIÓN 10: SISTEMA DE PUNTOS */
+.points-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.point-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    padding: 14px 16px;
+}
+
+.pos-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-pure);
+}
+
+.pos-badge.pos-1 { background: rgba(217, 119, 6, 0.18); color: var(--gold); }
+.pos-badge.pos-2 { background: rgba(192, 192, 192, 0.15); color: #c0c0c0; }
+.pos-badge.pos-3 { background: rgba(205, 127, 50, 0.15); color: #cd7f32; }
+
+.point-row input {
+    padding: 10px 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.point-row span.pts {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-nav);
+}
+
+.podium-hub.podium-admin {
+    margin-top: 70px;
+    height: 260px;
+}
+
+.pillar .p-pts {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-nav);
+    margin-top: 6px;
+}
+
+
+/* SECCIÓN 11: AVATARES */
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.emoji-tile {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    padding: 22px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition-smooth);
+}
+
+.emoji-tile:hover {
+    border-color: var(--brand-bordeaux);
+}
+
+.emoji-tile.off {
+    opacity: 0.5;
+}
+
+.emoji-big {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.emoji-name {
+    font-weight: 600;
+    color: var(--text-pure);
+    font-size: 0.9rem;
+}
+
+
+/* SECCIÓN 12: GUÍA DE USO */
+.guide-step {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.guide-step:first-of-type {
+    padding-top: 0;
+}
+
+.guide-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--brand-bordeaux);
+}
+
+.guide-step .form-box:last-child {
+    margin-bottom: 0;
+}
+
+
+/* SECCIÓN 13: PERFIL DEL ADMIN */
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.avatar-xl {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-bordeaux), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--text-pure);
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.3);
+}
+
+.profile-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    text-transform: uppercase;
+}
+
+
+/* SECCIÓN 14: LOGIN DEL ADMIN */
+.auth-title {
+    font-size: 2.5rem;
+    text-align: center;
+    line-height: 1;
+}
+
+.auth-subtitle {
+    text-align: center;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 10px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    /* En el celular la sidebar es una barra abajo: solo se ven los íconos */
+    .nav-text {
+        display: none;
+    }
+
+    .sidebar-admin {
+        overflow-y: visible;
+        overflow-x: auto;
+    }
+
+    .sidebar-admin ul {
+        margin-bottom: 0;
+    }
+
+    .sidebar-admin ul li a {
+        font-size: 1.2rem;
+        padding: 12px 4px;
+    }
+
+    /* En el celular no entra "Cerrar sesión" en la barra: se cierra desde Mi Perfil */
+    .sidebar-admin .logout-btn {
+        display: none;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .guide-step {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .profile-head {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .points-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* SECCIÓN 15: MENSAJES DE ERROR (para cuando sumemos el JavaScript) */
+.mensaje-error {
+    color: #e05555;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    min-height: 1em;
+}
+
+
+/* SECCIÓN 16: MENSAJE CUANDO EL BUSCADOR NO ENCUENTRA NADA */
+.empty-search-msg {
+    display: none;
+    color: var(--text-nav);
+    font-size: 0.9rem;
+    padding: 10px 0 20px;
+}
+
+
+/* SECCIÓN 17: CARTEL DE CONFIRMACIÓN (lo arma comun.js)
+   Mismo estilo que el cartel de reclamar el pozo en JuegoFichas.html */
+.cartel-fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.cartel-fondo.abierto {
+    display: flex;
+}
+
+.cartel-caja {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    border: 1px solid var(--gold);
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.cartel-caja h2 {
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.cartel-caja p {
+    margin-bottom: 25px;
+}
+
+.cartel-icono {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.cartel-botones {
+    display: flex;
+    gap: 12px;
+}
+
+.cartel-botones .btn-casino {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .cartel-botones {
+        flex-direction: column;
+    }
+}
+
+
+/* SECCIÓN 18: CLASES QUE AGREGA O QUITA JAVASCRIPT */
+/* Oculta una fila o tarjeta que no coincide con la búsqueda. */
+.oculto {
+    display: none;
+}
+
+/* Muestra el mensaje cuando el buscador no encuentra nada. */
+.empty-search-msg.mostrar {
+    display: block;
+}
+
+/* Etiqueta "OCULTO" de un juego del catálogo, en gris. */
+.badge-visibilidad.badge-apagado {
+    color: var(--text-nav);
+}
+
+/* SECCIÓN 19: FORMULARIOS QUE ENVÍAN LAS ACCIONES A FLASK
+   La etiqueta y el botón de cada avatar quedan uno debajo del otro, como antes. */
+.form-estado-avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Los botones de aprobar/rechazar y de una tarjeta del catálogo, en fila. */
+.actions form {
+    display: inline;
+}
+
+/* El botón "Editar" ahora es un enlace a la misma página con ?editar=id. */
+a.btn-mini {
+    display: inline-block;
+    text-decoration: none;
+}

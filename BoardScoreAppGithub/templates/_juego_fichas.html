@@ -1,0 +1,80 @@
+{# Parte del juego con fichas que cambia sin recargar la página: el mensaje,
+   el pozo, tus fichas y los formularios. Flask la devuelve sola cuando
+   JavaScript la pide con fetch (apostar, entregar el pozo o "Actualizar"). #}
+<p id="mensaje-pozo" class="mensaje-error mensaje-pozo {% if mensaje.startswith('✓') %}mensaje-exito{% endif %}" style="padding: 0 32px;">{{ mensaje }}</p>
+
+<div class="main-content">
+
+    <!-- SECCIÓN DEL POZO -->
+    <div class="pozo-section">
+        <div class="pozo-header">
+            <span style="font-size: 1.8rem;">🎯</span>
+            <h2>Pozo Común</h2>
+        </div>
+        <div class="pozo-container">
+            <div class="pozo-fichas">
+                {% for color in estado.colores %}
+                    {# Se dibujan hasta 10 fichas de cada color; el total real está abajo. #}
+                    {% for numero in range([color.pozo, 10]|min) %}
+                    <div class="ficha-pozo ficha-{{ color.codigo }}">{{ color.valor_texto }}</div>
+                    {% endfor %}
+                {% endfor %}
+                {% if estado.total_pozo == 0 %}
+                <p style="color: var(--text-nav);">El pozo está vacío.</p>
+                {% endif %}
+            </div>
+            <div class="pozo-total">
+                <div class="pozo-total-label">Total en el Pozo</div>
+                <div class="pozo-total-valor" id="total-pozo" data-monto="{{ estado.total_pozo }}">{{ estado.total_pozo_texto }}</div>
+            </div>
+        </div>
+
+        {% if es_anfitrion %}
+        <!-- Solo el anfitrión entrega el pozo: elige quién ganó la mano. -->
+        <form id="form-entregar" class="form-apostar" action="{{ url_for('entregar_pozo_ruta', partida_id=partida.id) }}" method="POST" novalidate>
+            <label for="ganador-pozo">¿Quién ganó la mano?</label>
+            <select id="ganador-pozo" name="ganador_id">
+                {% for jugador in jugadores %}
+                {% if jugador.posicion != 0 %}
+                <option value="{{ jugador.id }}">{{ jugador.emoji }} {{ jugador.usuario }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+        </form>
+        {% else %}
+        <p style="color: var(--text-nav); font-size: 0.9rem; margin-top: 20px;">El anfitrión le entrega el pozo al que gana cada mano.</p>
+        {% endif %}
+    </div>
+
+    <!-- SECCIÓN DE FICHAS DEL USUARIO -->
+    <div class="fichas-usuario-section">
+        <div class="fichas-usuario-header">
+            <span style="font-size: 1.8rem;">🪙</span>
+            <h2>Tus Fichas</h2>
+        </div>
+        <div class="fichas-grid">
+            {% for color in estado.colores %}
+            <div class="ficha-usuario">
+                <div class="ficha-circulo ficha-{{ color.codigo }}">{{ color.valor_texto }}</div>
+                <div class="ficha-cantidad">
+                    <div class="ficha-cantidad-label">{% if color.color == 'Azul' %}Azules{% else %}{{ color.color }}s{% endif %}</div>
+                    <div class="ficha-cantidad-numero">{{ color.mias }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- APOSTAR: pasa fichas tuyas al pozo común -->
+        <form id="form-apostar" class="form-apostar" action="{{ url_for('apostar_ruta', partida_id=partida.id) }}" method="POST" novalidate>
+            <label for="ficha-apuesta">Apostar al pozo</label>
+            <select id="ficha-apuesta" name="ficha_id">
+                {% for color in estado.colores %}
+                <option value="{{ color.ficha_id }}">{{ color.color }} ({{ color.valor_texto }}) — tenés {{ color.mias }}</option>
+                {% endfor %}
+            </select>
+            <input type="number" id="cantidad-apuesta" name="cantidad" min="1" step="1" placeholder="Cantidad">
+            <button type="submit" class="btn btn-reclamar">🎲 Apostar</button>
+        </form>
+    </div>
+
+</div>

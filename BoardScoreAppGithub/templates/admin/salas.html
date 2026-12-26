@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Salas Abiertas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL DEL ADMIN -->
+        {% set activo = "salas" %}
+        {% include "admin/_menu_admin.html" %}
+
+        <!-- ESPACIO DE TRABAJO -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Salas Abiertas</h1>
+                    <p class="page-subtitle">Las mesas que se están jugando en este momento.</p>
+                </div>
+                <button type="button" id="btn-actualizar" class="btn-topbar">🔄 Actualizar</button>
+            </div>
+
+            <div class="info-note">
+                <span>👀</span>
+                <div>Esta pantalla es solo para mirar. Cada sala la maneja su anfitrión: el admin no puede cerrarla ni cambiar nada adentro.</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card stat-navy">
+                    <div class="stat-label">Salas abiertas</div>
+                    <div class="stat-value">{{ cantidad_salas }}</div>
+                </div>
+                <div class="stat-card stat-green">
+                    <div class="stat-label">Jugadores en salas</div>
+                    <div class="stat-value">{{ jugadores }}</div>
+                </div>
+                <div class="stat-card stat-gold">
+                    <div class="stat-label">Juego más jugado ahora</div>
+                    <div class="stat-value" style="font-size: 1.8rem; text-transform: uppercase;">{{ juego_mas_elegido }}</div>
+                </div>
+            </div>
+
+            <div class="card-panel">
+                <h2>🚪 Salas en Curso</h2>
+                <p id="ultima-actualizacion" class="form-hint" style="margin-top: -15px;">Última actualización: hoy a las {{ hora }}.</p>
+                <div class="table-wrap">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Sala</th>
+                                <th>Código</th>
+                                <th>Anfitrión</th>
+                                <th>Jugadores</th>
+                                <th>Juego actual</th>
+                                <th>Abierta hace</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if salas %}
+                            {% for sala in salas %}
+                            <tr>
+                                <td><strong>{{ sala.nombre }}</strong></td>
+                                <td><span class="codigo-mini">{{ sala.codigo }}</span></td>
+                                <td>{{ sala.anfitrion }}</td>
+                                <td>{{ sala.jugadores }}</td>
+                                <td>{{ sala.juego_actual }}</td>
+                                <td class="td-muted">{{ sala.abierta_hace }}</td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="td-muted">No hay salas abiertas en este momento.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin/js/salas.js') }}"></script>
+
+</body>
+</html>

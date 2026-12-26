@@ -1,0 +1,25 @@
+{# Filas de la tabla de reparto. Las arma Python: se usan al abrir la página y
+   también como respuesta del fetch de "CALCULAR DISTRIBUCIÓN". #}
+{% if errores.fichas or errores.dinero %}
+<tr>
+    <td colspan="7" class="mensaje-error" style="text-align: center;">
+        {{ errores.fichas }} {{ errores.dinero }}
+    </td>
+</tr>
+{% else %}
+    {% if filas %}
+    {% for fila in filas %}
+    <tr>
+        <td>{{ fila.nombre }}</td>
+        {% for cantidad in fila.cantidades %}
+        <td>{{ cantidad }}</td>
+        {% endfor %}
+        <td>{{ fila.total }}</td>
+    </tr>
+    {% endfor %}
+    {% else %}
+    <tr>
+        <td colspan="7" style="text-align: center; color: var(--text-nav);">Tocá «Calcular distribución» para ver el reparto.</td>
+    </tr>
+    {% endif %}
+{% endif %}

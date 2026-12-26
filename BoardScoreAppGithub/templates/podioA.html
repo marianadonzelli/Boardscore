@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Podios Finales</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        /* Solo lo específico de esta pantalla: el resto usa el sistema de diseño global (card-panel, form-box, btn-casino, etc.) */
+        .picker-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 50px;
+            background-color: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .picker-close {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            padding: 12px 20px;
+            border-radius: var(--radius-premium);
+            font-weight: 700;
+            font-size: 0.8rem;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-nav);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .picker-close:hover {
+            color: var(--brand-bordeaux);
+            border-color: rgba(229, 9, 20, 0.3);
+        }
+
+        .picker-workspace {
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-inline {
+            width: auto;
+            padding: 12px 22px;
+            font-size: 0.85rem;
+        }
+
+        .btn-outline-nav {
+            background-color: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-nav);
+        }
+
+        .btn-outline-nav:hover {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        /* CARD "TU POSICIÓN": avatar + nombre a la izquierda, selector y botón agrupados a la derecha */
+        .posicion-card {
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.05), rgba(217, 119, 6, 0.03));
+        }
+
+        .posicion-card::before {
+            content: "🎖️";
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 9rem;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .posicion-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .current-user {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .avatar-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-bordeaux), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(229, 9, 20, 0.3);
+        }
+
+        .current-user-label {
+            font-size: 0.75rem;
+            color: var(--text-nav);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+        }
+
+        .current-user-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-pure);
+        }
+
+        .posicion-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 240px;
+            max-width: 320px;
+        }
+
+        .posicion-actions .form-box {
+            margin-bottom: 0;
+        }
+
+        .posicion-actions .btn-casino {
+            width: 100%;
+        }
+
+        /* FILA INFERIOR: podio y participantes lado a lado, del mismo tamaño */
+        .lower-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .lower-grid .card-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* PODIO */
+        .podium-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 18px;
+            flex: 1;
+            margin-top: 10px;
+        }
+
+        .podium-position {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .podium-2nd { order: 1; }
+        .podium-1st { order: 2; }
+        .podium-3rd { order: 3; }
+
+        .podium-box {
+            background-color: var(--bg-elevated);
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            padding: 20px 16px;
+            min-width: 120px;
+        }
+
+        .podium-1st .podium-box {
+            border-color: var(--gold);
+            box-shadow: 0 0 30px rgba(255, 193, 7, 0.15);
+            padding: 26px 20px;
+            min-width: 150px;
+        }
+
+        .podium-2nd .podium-box {
+            border-color: #c0c0c0;
+            padding: 16px 14px;
+            min-width: 110px;
+        }
+
+        .podium-3rd .podium-box {
+            border-color: #cd7f32;
+            padding: 16px 14px;
+            min-width: 110px;
+        }
+
+        .podium-medal {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+        }
+
+        .podium-1st .podium-medal {
+            font-size: 3.6rem;
+        }
+
+        .podium-rank {
+            font-size: 0.78rem;
+            color: var(--text-nav);
+            margin-bottom: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .podium-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-pure);
+        }
+
+        .podium-1st .podium-name {
+            font-size: 1.25rem;
+        }
+
+        /* TABLA DE RESULTADOS */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .results-table th {
+            background-color: var(--bg-elevated);
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text-nav);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .results-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-pure);
+        }
+
+        .position-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.8rem;
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--gold);
+        }
+
+        @media (max-width: 900px) {
+            .lower-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .picker-topbar, .picker-workspace {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .view-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .posicion-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .posicion-actions {
+                max-width: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="picker-topbar">
+        <div class="brand-title" style="margin-bottom: 0;">BOARD<span>SCORE</span></div>
+        <a href="{{ url_for('sala_espera', sala_id=partida.sala_id) }}" class="picker-close">✕ Volver a la Sala de Espera</a>
+    </div>
+
+    <main class="picker-workspace">
+        <div class="view-header">
+            <div>
+                <h1>🏆 Podios Finales</h1>
+                <p style="color: var(--text-nav); margin-top: 6px;">Cada jugador carga su puesto. Vos revisás que esté todo bien, corregís lo que haga falta y guardás la ronda.</p>
+            </div>
+            <div class="header-buttons">
+                <!-- "Actualizar" es un formulario GET: JavaScript lo manda con fetch. -->
+                <form id="form-actualizar" action="{{ url_for('estado_podio', partida_id=partida.id) }}" method="GET">
+                    <button type="submit" class="btn-casino btn-inline btn-outline-nav">🔄 Actualizar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Esta parte la reemplaza JavaScript con lo que devuelve Flask (fetch). -->
+        <p id="mensaje-conexion" class="mensaje-error"></p>
+        <div id="zona-podio">
+            {% include "_podio_anfitrion.html" %}
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/podio.js') }}"></script>
+
+
+</body>
+</html>

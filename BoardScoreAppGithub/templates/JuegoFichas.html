@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Juego con Fichas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .workspace {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(13, 34, 63, 0.1));
+        }
+
+        .view-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--text-pure);
+        }
+
+        .view-header p {
+            margin: 0;
+            color: var(--text-nav);
+        }
+
+        .header-title {
+            flex: 1;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-reclamar {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid #60a5fa;
+        }
+
+        .btn-reclamar:hover {
+            background: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 12px rgba(96, 165, 250, 0.2);
+        }
+
+        .btn-terminar {
+            background: linear-gradient(135deg, var(--brand-bordeaux), var(--gold));
+            color: white;
+            border: none;
+        }
+
+        .btn-terminar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(229, 9, 20, 0.3);
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: 40px 32px;
+        }
+
+        /* SECCIÓN DEL POZO */
+        .pozo-section {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(13, 34, 63, 0.3));
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .pozo-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .pozo-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--text-pure);
+        }
+
+        .pozo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            min-height: 120px;
+        }
+
+        .pozo-fichas {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .ficha-pozo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Con dos clases gana sobre "color: white" de .ficha-circulo y .ficha-pozo. */
+        .ficha-circulo.ficha-blanca,
+        .ficha-pozo.ficha-blanca,
+        .ficha-blanca {
+            background: linear-gradient(135deg, #FFFFFF, #E8E8E8);
+            color: #1F2937;
+        }
+
+        .ficha-roja {
+            background: linear-gradient(135deg, #E50914, #B30710);
+        }
+
+        .ficha-azul {
+            background: linear-gradient(135deg, #3B82F6, #1E40AF);
+        }
+
+        .ficha-verde {
+            background: linear-gradient(135deg, #10B981, #047857);
+        }
+
+        .ficha-negra {
+            background: linear-gradient(135deg, #1F2937, #111827);
+        }
+
+        .pozo-total {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius-premium);
+            padding: 20px 30px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .pozo-total-label {
+            font-size: 0.85rem;
+            color: var(--text-nav);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .pozo-total-valor {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* SECCIÓN DE FICHAS DEL USUARIO */
+        .fichas-usuario-section {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(13, 34, 63, 0.2));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .fichas-usuario-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .fichas-usuario-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--text-pure);
+        }
+
+        .fichas-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .ficha-usuario {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ficha-circulo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .ficha-usuario:hover .ficha-circulo {
+            transform: scale(1.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .ficha-cantidad {
+            text-align: center;
+        }
+
+        .ficha-cantidad-label {
+            font-size: 0.75rem;
+            color: var(--text-nav);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .ficha-cantidad-numero {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-pure);
+        }
+
+        /* BOTONES ACCIÓN */
+        .buttons-section {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .buttons-section .btn {
+            padding: 12px 32px;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                gap: 30px;
+            }
+
+            .fichas-grid {
+                gap: 20px;
+            }
+
+            .ficha-circulo {
+                width: 70px;
+                height: 70px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .view-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .header-buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .main-content {
+                padding: 24px 16px;
+                gap: 20px;
+            }
+
+            .pozo-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .fichas-grid {
+                gap: 15px;
+            }
+
+            .ficha-circulo {
+                width: 60px;
+                height: 60px;
+                font-size: 0.9rem;
+            }
+
+            .buttons-section {
+                flex-direction: column;
+            }
+
+            .buttons-section .btn {
+                width: 100%;
+            }
+        }
+        /* MENSAJE DEBAJO DE LOS BOTONES DEL HEADER */
+        .mensaje-pozo {
+            text-align: right;
+            margin: 8px 0 0;
+        }
+
+        /* CARTEL DE CONFIRMACIÓN (MODAL) */
+        .cartel-fondo {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cartel-fondo.abierto {
+            display: flex;
+        }
+
+        .cartel-caja {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid var(--gold);
+        }
+
+        .cartel-icono {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .cartel-monto {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 10px 0 20px;
+        }
+
+        .cartel-botones {
+            display: flex;
+            gap: 12px;
+        }
+
+        .cartel-botones .btn-casino {
+            flex: 1;
+        }
+
+        .btn-cancelar {
+            background-color: var(--bg-elevated);
+            color: var(--text-pure);
+        }
+
+        @media (max-width: 768px) {
+            .mensaje-pozo {
+                text-align: left;
+            }
+
+            .cartel-botones {
+                flex-direction: column;
+            }
+        }
+    
+        /* Formulario para apostar fichas al pozo (lo procesa Flask). */
+        .form-apostar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .form-apostar label {
+            width: 100%;
+            color: var(--text-nav);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .form-apostar select,
+        .form-apostar input {
+            flex: 1;
+            min-width: 140px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-layout no-sidebar">
+
+        <main class="workspace">
+            <div class="view-header">
+                <div class="header-title">
+                    <h1>🎰 {{ partida.juego }}</h1>
+                    <p style="color: var(--text-nav); margin-top: 6px;">{{ partida.sala }} — Controlá tus fichas y el pozo común.</p>
+                </div>
+                <div class="header-buttons">
+                    <!-- "Actualizar" es un formulario GET: JavaScript lo manda con fetch. -->
+                    <form id="form-actualizar" action="{{ url_for('estado_juego_fichas', partida_id=partida.id) }}" method="GET" style="display: contents;">
+                        <button type="submit" class="btn btn-terminar">🔄 Actualizar</button>
+                    </form>
+                    {% if es_anfitrion %}
+                    <button type="button" id="btn-entregar-pozo" class="btn btn-reclamar">💰 Entregar Pozo</button>
+                    {% endif %}
+                    <a href="{{ url_for('podio', partida_id=partida.id) }}" class="btn btn-terminar" style="text-decoration: none;">🏁 Terminar Juego</a>
+                </div>
+            </div>
+            <!-- Esta parte la reemplaza JavaScript con lo que devuelve Flask (fetch). -->
+            <p id="mensaje-conexion" class="mensaje-error" style="padding: 0 32px;"></p>
+            <div id="zona-juego">
+                {% include "_juego_fichas.html" %}
+            </div>
+        </main>
+    </div>
+
+    <!-- CARTEL PARA CONFIRMAR EL RECLAMO DEL POZO -->
+    <div id="cartel-reclamo" class="cartel-fondo" role="dialog" aria-modal="true" aria-labelledby="titulo-cartel">
+        <div class="card-panel cartel-caja">
+            <div class="cartel-icono">💰</div>
+            <h2 id="titulo-cartel" style="margin-bottom: 6px;">¿Entregar el pozo?</h2>
+            <p style="color: var(--text-nav); font-size: 0.9rem;"><strong id="nombre-ganador"></strong> se lleva todo lo que hay en el pozo común:</p>
+            <div class="cartel-monto" id="monto-cartel"></div>
+            <div class="cartel-botones">
+                <button type="button" id="btn-cancelar-reclamo" class="btn-casino btn-cancelar">CANCELAR</button>
+                <button type="button" id="btn-confirmar-entrega" class="btn-casino btn-bordeaux">CONFIRMAR ENTREGA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/juegofichas.js') }}"></script>
+
+</body>
+</html>

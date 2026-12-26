@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Resultados Finales del Torneo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .picker-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 50px;
+            background-color: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .picker-close {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            padding: 12px 20px;
+            border-radius: var(--radius-premium);
+            font-weight: 700;
+            font-size: 0.8rem;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-nav);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .picker-close:hover {
+            color: var(--brand-bordeaux);
+            border-color: rgba(229, 9, 20, 0.3);
+        }
+
+        .picker-workspace {
+            padding: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .trofeo-final {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+        /* PODIO */
+        .podium-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 18px;
+            flex: 1;
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .podium-position {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .podium-2nd { order: 1; }
+        .podium-1st { order: 2; }
+        .podium-3rd { order: 3; }
+
+        .podium-box {
+            background-color: var(--bg-elevated);
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            padding: 20px 16px;
+            min-width: 120px;
+        }
+
+        .podium-1st .podium-box {
+            border-color: var(--gold);
+            box-shadow: 0 0 30px rgba(255, 193, 7, 0.15);
+            padding: 26px 20px;
+            min-width: 150px;
+        }
+
+        .podium-2nd .podium-box {
+            border-color: #c0c0c0;
+            padding: 16px 14px;
+            min-width: 110px;
+        }
+
+        .podium-3rd .podium-box {
+            border-color: #cd7f32;
+            padding: 16px 14px;
+            min-width: 110px;
+        }
+
+        .podium-medal {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+        }
+
+        .podium-1st .podium-medal {
+            font-size: 3.6rem;
+        }
+
+        .podium-rank {
+            font-size: 0.78rem;
+            color: var(--text-nav);
+            margin-bottom: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .podium-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-pure);
+        }
+
+        .podium-1st .podium-name {
+            font-size: 1.25rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .results-table th {
+            background-color: var(--bg-elevated);
+            padding: 12px;
+            font-weight: 700;
+            color: var(--text-nav);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .results-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-pure);
+        }
+
+        .position-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.8rem;
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--gold);
+        }
+
+        .btn-salir {
+            display: inline-block;
+            margin-top: 40px;
+            max-width: 280px;
+        }
+
+        @media (max-width: 700px) {
+            .picker-topbar, .picker-workspace {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="picker-topbar">
+        <div class="brand-title" style="margin-bottom: 0;">BOARD<span>SCORE</span></div>
+    </div>
+
+    <main class="picker-workspace">
+        <div class="trofeo-final">🏆</div>
+        <h1>Torneo Finalizado</h1>
+        <p style="color: var(--text-nav); margin-top: 10px;">{{ sala.nombre }} — Resultados finales acumulados de todas las rondas.</p>
+
+        <!-- PODIO GENERAL DEL TORNEO -->
+        <div class="podium-container">
+            {% for puesto, clase, medalla in [(2, "podium-2nd", "🥈"), (1, "podium-1st", "🥇"), (3, "podium-3rd", "🥉")] %}
+            <div class="podium-position {{ clase }}">
+                <div class="podium-box">
+                    <div class="podium-medal">{{ medalla }}</div>
+                    <div class="podium-rank">{{ puesto }}° Lugar</div>
+                    <div class="podium-name">{{ podio[puesto] }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- TABLA FINAL COMPLETA -->
+        <div class="card-panel" style="text-align: left;">
+            <h2 style="margin-bottom: 20px;">📋 Tabla Final del Torneo</h2>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Posición</th>
+                        <th>Nombre</th>
+                        <th>Puntos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if tabla %}
+                    {% for fila in tabla %}
+                    <tr>
+                        <td><span class="position-badge">{{ fila.posicion }}°</span></td>
+                        <td>{{ fila.usuario }}{% if fila.abandono %} <span style="color: var(--text-nav); font-size: 0.85rem;">(abandonó una ronda)</span>{% endif %}</td>
+                        <td>{{ fila.puntos }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="3" style="color: var(--text-nav);">No se cargaron posiciones en este torneo.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="btn-casino btn-bordeaux btn-salir">🚪 SALIR</a>
+    </main>
+
+</body>
+</html>

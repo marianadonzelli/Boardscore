@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Sala en Espera</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .btn-estado-sala {
+            width: 100%;
+            max-width: 380px;
+            padding: 18px;
+            background-color: var(--brand-bordeaux);
+            border: none;
+            border-radius: var(--radius-premium);
+            color: var(--text-pure);
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: inline-block;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="workspace" style="margin-left: auto; margin-right: auto; width: 100%; max-width: 900px; padding: 60px 50px;">
+
+        <!-- BOTÓN DE SALIR DE LA SALA -->
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 30px;">
+            <form id="form-salir-sala" action="{{ url_for('salir_sala', sala_id=sala.id) }}" method="POST">
+                <button type="submit" style="background-color: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); text-align: center; padding: 12px 22px; border-radius: var(--radius-premium); font-weight: 700; font-size: 0.85rem; font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-nav); cursor: pointer;">← Salir de la Sala</button>
+            </form>
+        </div>
+
+        <div class="view-header">
+            <div>
+                <h1 style="font-size: 2.4rem;">Sala en Espera</h1>
+                <p style="color: var(--text-nav); margin-top: 8px; font-size: 1.05rem;">{{ sala.nombre }}</p>
+            </div>
+            <div class="live-badge" style="font-size: 0.9rem; padding: 10px 20px;">
+                <span style="display:inline-block; width:8px; height:8px; background-color:var(--neon-green); border-radius:50%;"></span>
+                Sala Confirmada
+            </div>
+        </div>
+
+        <!-- PANEL CÓDIGO DE LA SALA -->
+        <div class="card-panel" style="margin-bottom: 35px;">
+            <h2>🔑 Estás en la Sala</h2>
+            <p style="font-size: 0.95rem; margin-bottom: 30px; color: var(--text-nav);">Código de esta mesa, por si necesitás confirmarlo.</p>
+
+            <div style="background-color: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-premium); padding: 40px; text-align: center;">
+                <div style="font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 3.6rem; letter-spacing: 0.18em; color: var(--text-pure);">{{ sala.codigo }}</div>
+            </div>
+        </div>
+
+        <!-- PANEL PARTICIPANTES -->
+        <div class="card-panel" style="margin-bottom: 35px;">
+            <h2>👥 Participantes ({{ cantidad_participantes }})</h2>
+            <p style="font-size: 0.95rem; margin-bottom: 30px; color: var(--text-nav);">Estos son los jugadores presentes en la mesa.</p>
+
+            <div class="prediction-stack">
+                {% for participante in participantes %}
+                <div class="drag-row" style="padding: 20px 24px; font-size: 1.05rem;">
+                    <span>{{ participante.emoji }} {% if participante.es_anfitrion %}👑 {{ participante.usuario }} (Anfitrión){% elif participante.id == session.get('usuario_id') %}Vos{% else %}{{ participante.usuario }}{% endif %}</span>
+                    <span class="status-badge" style="position: static; font-size: 0.8rem;">PRESENTE</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- LOS PARTICIPANTES NO ELIGEN EL JUEGO, SOLO ESPERAN -->
+        <div class="card-panel" style="text-align: center; padding: 50px 40px;">
+            {% if partida %}
+            <h2 style="margin-bottom: 14px; font-size: 1.6rem;">🎲 ¡Ya arrancó la partida!</h2>
+            <p style="font-size: 0.98rem; margin-bottom: 30px; color: var(--text-nav);">{{ sala.anfitrion }} eligió <strong>{{ partida.juego }}</strong>. Entrá para jugar.</p>
+            {% if partida.con_fichas %}
+            <a href="{{ url_for('juego_fichas', partida_id=partida.id) }}" class="btn-estado-sala">🎰 IR AL JUEGO</a>
+            {% else %}
+            <a href="{{ url_for('podio', partida_id=partida.id) }}" class="btn-estado-sala">🏆 IR AL PODIO</a>
+            {% endif %}
+            {% else %}
+            <h2 style="margin-bottom: 14px; font-size: 1.6rem;">⏳ Esperando al Anfitrión</h2>
+            <p style="font-size: 0.98rem; margin-bottom: 30px; color: var(--text-nav);">{{ sala.anfitrion }} está eligiendo el juego para esta ronda. Actualizá para ver si ya arrancó.</p>
+            <a href="{{ url_for('sala_espera', sala_id=sala.id) }}" class="btn-estado-sala">
+                🔄 ACTUALIZAR ESTADO
+            </a>
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/sala-espera.js') }}"></script>
+</body>
+</html>

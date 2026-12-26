@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Estadísticas Consolidadas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(13, 34, 63, 0.3));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-pure);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-nav);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-pure);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--border-subtle);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand-bordeaux), var(--gold));
+            border-radius: 2px;
+        }
+
+        .table-section {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(13, 34, 63, 0.3));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+
+        .table-section h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-pure);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .metrics-table th {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-nav);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .metrics-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-nav);
+        }
+
+        .metrics-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--neon-green);
+        }
+
+        .badge-info {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .medals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .medal-card {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.5), rgba(13, 34, 63, 0.5));
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+        }
+
+        .medal-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand-bordeaux);
+        }
+
+        .medal-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .medal-title {
+            font-weight: 700;
+            color: var(--text-pure);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .medal-description {
+            font-size: 0.8rem;
+            color: var(--text-nav);
+            line-height: 1.4;
+        }
+
+        .medal-card.locked {
+            opacity: 0.5;
+        }
+
+        .medal-card.locked::after {
+            content: "🔒";
+            display: block;
+            margin-top: 8px;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-table {
+                font-size: 0.8rem;
+            }
+
+            .metrics-table th,
+            .metrics-table td {
+                padding: 8px;
+            }
+
+            .medals-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-layout">
+
+        {% set activo = "estadisticas" %}
+    {% include "_menu.html" %}
+
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>📊 Centro de Estadísticas Completo</h1>
+                    <p style="color: var(--text-nav); margin-top: 6px;">Análisis integral de tu desempeño, partidas, y logros en una sola vista.</p>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: EFECTIVIDAD Y MÉTRICAS (calculadas por Python con tus partidas) -->
+            {% set podio = estadisticas.podio %}
+            {% set fichas = estadisticas.fichas %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>📊 EFECTIVIDAD EN MODO PODIO</h3>
+                    <div class="stat-row">
+                        <span>Partidas Totales:</span>
+                        <span class="stat-value">{{ podio.partidas }}</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Victorias (1° Puesto):</span>
+                        <span class="stat-value">{{ podio.victorias }}</span>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <div style="font-size: 0.85rem; color: var(--text-nav); margin-bottom: 6px;">TASA DE VICTORIA ({{ podio.tasa }}%)</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ podio.tasa }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>🎰 MÉTRICAS DE MODO FICHAS</h3>
+                    <div class="stat-row">
+                        <span>Rondas Disputadas:</span>
+                        <span class="stat-value">{{ fichas.partidas }}</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Máximo de Fichas en una Partida:</span>
+                        <span class="stat-value">{{ fichas.maximo_texto }}</span>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <div style="font-size: 0.85rem; color: var(--text-nav); margin-bottom: 6px;">TASA DE VICTORIA ({{ fichas.tasa }}%)</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ fichas.tasa }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: PARTIDAS OFICIALES -->
+            <div class="table-section">
+                <h3>📋 PARTIDAS OFICIALES VALIDADAS</h3>
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha de Cómputo</th>
+                            <th>Mesa / Torneo Físico</th>
+                            <th>Posición Final Lograda</th>
+                            <th>Métrica Registrada</th>
+                            <th>Estado de Sincronización</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if estadisticas.partidas %}
+                        {% for partida in estadisticas.partidas %}
+                        <tr>
+                            <td>{{ partida.fecha_hora.strftime("%Y-%m-%d") }}</td>
+                            <td>{{ partida.juego }} <span style="color: var(--text-nav);">· {{ partida.sala }}</span></td>
+                            <td>
+                                {% if partida.posicion == 1 %}🏅 1° Puesto
+                                {% elif partida.posicion == 2 %}🥈 2° Puesto
+                                {% elif partida.posicion == 3 %}🥉 3° Puesto
+                                {% elif partida.posicion == 0 %}🚪 Abandonó
+                                {% elif partida.posicion %}{{ partida.posicion }}° Puesto
+                                {% else %}Sin cargar{% endif %}
+                            </td>
+                            <td>{{ partida.metrica }}</td>
+                            <td>
+                                {% if partida.posicion is not none %}
+                                <span class="badge badge-success">✓ ARCHIVADO</span>
+                                {% else %}
+                                <span class="badge badge-info">⏳ PENDIENTE</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="5" style="color: var(--text-nav);">Todavía no jugaste ninguna partida.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SECCIÓN 3: MEDALLAS Y LOGROS -->
+            <div class="table-section">
+                <h3>🏆 TUS MEDALLAS</h3>
+                <div class="medals-grid">
+                    {% for medalla in estadisticas.medallas %}
+                    <div class="medal-card {% if not medalla.desbloqueada %}locked{% endif %}">
+                        <div class="medal-icon">{{ medalla.icono }}</div>
+                        <div class="medal-title">{{ medalla.titulo }}</div>
+                        <div class="medal-description">{{ medalla.descripcion }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

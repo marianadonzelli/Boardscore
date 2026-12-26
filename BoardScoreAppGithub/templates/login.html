@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-body">
+
+    <div class="auth-card">
+        <div>
+            <h1 style="font-size: 2.5rem; text-align: center; color: var(--text-pure); line-height: 1;">BOARD<span>SCORE</span></h1>
+            <p style="text-align: center; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 10px; color: var(--brand-bordeaux);">Consola Oficial de Cómputos</p>
+        </div>
+        
+        <form id="form-login" action="{{ url_for('login') }}" method="POST" novalidate>
+            {% if mensaje %}<p class="mensaje-error {% if mensaje.startswith('✓') %}mensaje-exito{% endif %}" style="text-align: center;">{{ mensaje }}</p>{% endif %}
+            <div class="form-box">
+                <label for="email">Dirección de Email</label>
+                <input type="email" id="email" name="email" placeholder="nombre@correo.com" value="{{ datos.get('email', '') }}">
+                <p id="error-email" class="mensaje-error"></p>
+            </div>
+            <div class="form-box">
+                <label for="contrasena">Contraseña Acceso</label>
+                <input type="password" id="contrasena" name="contrasena" placeholder="••••••••">
+                <p id="error-contrasena" class="mensaje-error"></p>
+            </div>
+            
+            <p class="mensaje-error" style="text-align: center;">{{ error }}</p>
+            <button type="submit" class="btn-casino btn-bordeaux" style="margin-top: 10px;">INGRESAR AL LOBBY</button>
+        </form>
+        
+        <p style="text-align: center; font-size: 0.95rem; color: var(--text-nav);">
+            ¿Sos nuevo? <a href="{{ url_for('registro') }}" style="color: var(--text-pure); text-decoration: underline; font-weight: 600;">Registrate acá</a>
+        </p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>

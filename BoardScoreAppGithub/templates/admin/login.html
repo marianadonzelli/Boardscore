@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body class="auth-body">
+
+    <div class="auth-card">
+        <div>
+            <h1 class="auth-title">BOARD<span>SCORE</span></h1>
+            <p class="auth-subtitle">Panel de Administración</p>
+        </div>
+
+        <form id="form-login" action="{{ url_for('admin_login') }}" method="POST" novalidate>
+            <div class="form-box">
+                <label for="email">Mail de Administrador</label>
+                <input type="email" id="email" name="email" placeholder="admin@boardscore.com" value="{{ datos.get('email', '') }}">
+                <p id="error-email" class="mensaje-error"></p>
+            </div>
+            <div class="form-box">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" placeholder="••••••••">
+                <p id="error-contrasena" class="mensaje-error"></p>
+            </div>
+
+            <p class="mensaje-error" style="text-align: center;">{{ error }}</p>
+            <button type="submit" class="btn-casino btn-bordeaux" style="margin-top: 10px;">INGRESAR AL PANEL</button>
+        </form>
+
+        <p class="form-hint" style="text-align: center;">Este acceso es solo para administradores. Los jugadores ingresan desde la app de BoardScore.</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin/js/login.js') }}"></script>
+
+</body>
+</html>

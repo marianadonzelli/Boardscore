@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Guía de Uso</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .tutorial-step { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-premium); padding: 30px; display: flex; gap: 25px; align-items: flex-start; margin-bottom: 25px; box-shadow: var(--shadow-deep); }
+        .tutorial-number { font-family: 'Rajdhani', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--brand-bordeaux); line-height: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="app-layout">
+        {% set activo = "tutorial" %}
+    {% include "_menu.html" %}
+
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Guía de Uso de BoardScore</h1>
+                    <p style="color: var(--text-nav); margin-top: 6px;">Todo lo que necesitás para llevar el puntaje de tus noches de juegos.</p>
+                </div>
+            </div>
+
+            <div style="max-width: 800px;">
+                <div class="tutorial-step">
+                    <div class="tutorial-number">01</div>
+                    <div>
+                        <h3 style="margin-bottom: 6px; color: var(--text-pure);">Creá la Mesa</h3>
+                        <p>Desde el Lobby, el anfitrión le pone un nombre a la sala y la crea. La app genera un código de 6 números.</p>
+                    </div>
+                </div>
+
+                <div class="tutorial-step">
+                    <div class="tutorial-number">02</div>
+                    <div>
+                        <h3 style="margin-bottom: 6px; color: var(--text-pure);">Sumá a tus Amigos</h3>
+                        <p>Compartí el código: cada jugador lo ingresa en «Unirse a una Sala» y aparece en la sala de espera.</p>
+                    </div>
+                </div>
+
+                <div class="tutorial-step">
+                    <div class="tutorial-number">03</div>
+                    <div>
+                        <h3 style="margin-bottom: 6px; color: var(--text-pure);">Elegí el Juego</h3>
+                        <p>El anfitrión elige el juego de la ronda. Los de Modo Podio se puntúan por puesto; los de Modo Fichas se juegan con fichas y pozo.</p>
+                    </div>
+                </div>
+
+                <div class="tutorial-step">
+                    <div class="tutorial-number">04</div>
+                    <div>
+                        <h3 style="margin-bottom: 6px; color: var(--text-pure);">Cargá los Resultados</h3>
+                        <p>Al terminar cada ronda, cada jugador carga su puesto (si empatan, pueden elegir el mismo) y el anfitrión revisa y guarda los resultados. En Modo Fichas, se reparten las fichas al empezar, se apuesta al pozo y el anfitrión se lo entrega al que gana cada mano.</p>
+                    </div>
+                </div>
+
+                <div class="tutorial-step">
+                    <div class="tutorial-number">05</div>
+                    <div>
+                        <h3 style="margin-bottom: 6px; color: var(--text-pure);">Mirá el Resumen</h3>
+                        <p>Al terminar el torneo, los Resultados Finales muestran el podio de puntos acumulados. Tus partidas quedan guardadas en Estadísticas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+
+</body>
+</html>

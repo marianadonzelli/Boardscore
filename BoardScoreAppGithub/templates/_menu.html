@@ -1,0 +1,13 @@
+{# Barra lateral del jugador. Cada página define "activo" antes de incluirla. #}
+<nav class="sidebar">
+    <div class="brand-title">BOARD<span>SCORE</span></div>
+    <p style="color: var(--text-nav); font-size: 0.9rem; margin: -10px 0 20px;">{{ session.get("emoji") }} {{ session.get("usuario") }}</p>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}" {% if activo == 'lobby' %}class="active"{% endif %}>🎰 Lobby de Juegos</a></li>
+        <li><a href="{{ url_for('biblioteca') }}" {% if activo == 'biblioteca' %}class="active"{% endif %}>📚 Mi Biblioteca</a></li>
+        <li><a href="{{ url_for('estadisticas') }}" {% if activo == 'estadisticas' %}class="active"{% endif %}>📈 Estadísticas</a></li>
+        <li><a href="{{ url_for('tutorial') }}" {% if activo == 'tutorial' %}class="active"{% endif %}>📖 Guía de Uso</a></li>
+        <li><a href="{{ url_for('perfil') }}" {% if activo == 'perfil' %}class="active"{% endif %}>👤 Mi Perfil</a></li>
+    </ul>
+    <a href="{{ url_for('logout') }}" class="logout-btn">CERRAR SESIÓN</a>
+</nav>

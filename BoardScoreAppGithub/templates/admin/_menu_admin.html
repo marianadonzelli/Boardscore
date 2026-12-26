@@ -1,0 +1,14 @@
+{# Barra lateral del panel de administración. Cada página define "activo" antes de incluirla. #}
+<nav class="sidebar sidebar-admin">
+    <div class="brand-title">BOARD<span>SCORE</span><span class="admin-tag">ADMIN</span></div>
+    <ul>
+        <li><a href="{{ url_for('admin_inicio') }}" {% if activo == 'inicio' %}class="active"{% endif %}>🏠 <span class="nav-text">Inicio</span></a></li>
+        <li><a href="{{ url_for('admin_juegos') }}" {% if activo == 'juegos' %}class="active"{% endif %}>🎲 <span class="nav-text">Catálogo de Juegos</span></a></li>
+        <li><a href="{{ url_for('admin_juegos_usuarios') }}" {% if activo == 'juegos-usuarios' %}class="active"{% endif %}>📝 <span class="nav-text">Juegos de Usuarios</span></a></li>
+        <li><a href="{{ url_for('admin_usuarios') }}" {% if activo == 'usuarios' %}class="active"{% endif %}>👥 <span class="nav-text">Usuarios</span></a></li>
+        <li><a href="{{ url_for('admin_salas') }}" {% if activo == 'salas' %}class="active"{% endif %}>🚪 <span class="nav-text">Salas Abiertas</span></a></li>
+        <li><a href="{{ url_for('admin_avatares') }}" {% if activo == 'avatares' %}class="active"{% endif %}>😀 <span class="nav-text">Avatares</span></a></li>
+        <li><a href="{{ url_for('admin_perfil') }}" {% if activo == 'perfil' %}class="active"{% endif %}>👤 <span class="nav-text">Mi Perfil</span></a></li>
+    </ul>
+    <a href="{{ url_for('logout') }}" class="logout-btn">CERRAR SESIÓN</a>
+</nav>

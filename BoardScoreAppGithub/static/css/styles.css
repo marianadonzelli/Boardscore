@@ -1,0 +1,1795 @@
+
+/* ============================================================
+   BOARDSCORE - SISTEMA DE ESTILOS UNIFICADO
+   ============================================================ */
+
+/* SECCIÓN 1: VARIABLES Y CONFIGURACIÓN GLOBAL
+   Usado por: TODOS los archivos */
+   :root {
+    /* Colores - Paleta Base */
+    --bg-main: #002855;
+    --bg-surface: #071931;
+    --bg-elevated: #0d2342;
+    --bg-sidebar: #021226;
+
+    /* Colores - Marca y Acentos */
+    --brand-bordeaux: #E50914;
+    --brand-bordeaux-hover: #B81D24;
+    --brand-navy: #1e40af;
+    --neon-green: #10b981;
+    --gold: #d97706;
+
+    /* Colores - Tipografía */
+    --text-pure: #ffffff;
+    --text-nav: #94a3b8;
+    --text-muted: #475569;
+
+    /* Espaciado y Diseño */
+    --radius-premium: 12px;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --shadow-deep: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* SECCIÓN 2: RESET Y ESTILOS GLOBALES
+   Usado por: TODOS los archivos */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-nav);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, .logo-text, .btn-casino, .rank-number, .status-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-pure);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* SECCIÓN 3: FORMULARIOS Y INPUTS
+   Usado por: dashboard.html, index.html (login) */
+.form-box {
+    margin-bottom: 20px;
+}
+
+.form-box label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--text-pure);
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    color: var(--text-pure);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+input:focus, select:focus {
+    border-color: var(--brand-bordeaux);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+}
+
+.custom-textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    color: var(--text-pure);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    resize: none;
+    transition: var(--transition-smooth);
+}
+
+.custom-textarea:focus {
+    border-color: var(--brand-bordeaux);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+}
+
+/* SECCIÓN 4: COMPONENTES DE BOTONES
+   Usado por: TODOS los archivos */
+.btn-casino {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-premium);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    display: inline-block;
+    transition: var(--transition-smooth);
+}
+
+.btn-bordeaux {
+    background-color: var(--brand-bordeaux);
+    color: var(--text-pure);
+}
+
+.btn-bordeaux:hover {
+    background-color: var(--brand-bordeaux-hover);
+    box-shadow: 0 8px 24px rgba(229, 9, 20, 0.4);
+}
+
+.btn-tab {
+    background: transparent;
+    color: var(--text-nav);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: var(--transition-smooth);
+}
+
+.btn-tab:hover, .btn-tab.active {
+    background: var(--bg-elevated);
+    color: var(--text-pure);
+}
+
+.btn-tab.active {
+    border-bottom: 2px solid var(--brand-bordeaux);
+    border-radius: 8px 8px 0 0;
+}
+
+.btn-action-crear {
+    background: var(--brand-bordeaux);
+    color: var(--text-pure);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.04em;
+    transition: var(--transition-smooth);
+}
+
+.btn-action-crear:hover {
+    background-color: var(--brand-bordeaux-hover);
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+}
+
+/* SECCIÓN 5: LAYOUT PRINCIPAL - SIDEBAR + WORKSPACE
+   Usado por: biblioteca.html, sala.html, fichas.html, iniciar-podio.html */
+.app-layout {
+    display: flex;
+    width: 100%;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    padding: 40px 24px;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar .logo-text {
+    font-size: 1.8rem;
+    margin-bottom: 50px;
+}
+
+.sidebar .logo-text span {
+    color: var(--brand-bordeaux);
+}
+
+.brand-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    margin-bottom: 55px;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: var(--text-nav);
+    border-radius: var(--radius-premium);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.sidebar ul li a:hover {
+    background-color: var(--bg-surface);
+    color: var(--text-pure);
+}
+
+.sidebar ul li a.active {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--brand-bordeaux);
+    background: linear-gradient(90deg, rgba(229, 9, 20, 0.08) 0%, transparent 100%);
+    color: var(--text-pure);
+}
+
+.logout-btn {
+    margin-top: auto;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+    padding: 14px;
+    border-radius: var(--radius-premium);
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: var(--transition-smooth);
+}
+
+.logout-btn:hover {
+    color: var(--brand-bordeaux);
+    border-color: rgba(229, 9, 20, 0.3);
+}
+
+.workspace {
+    margin-left: 260px;
+    padding: 60px 50px;
+    width: calc(100% - 260px);
+    flex-grow: 1;
+}
+
+/* SECCIÓN 6: COMPONENTES REUTILIZABLES
+   Usado por: biblioteca.html, elegir-juego.html, sala.html, etc */
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 30px;
+}
+
+.live-badge {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 35px;
+}
+
+.card-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    padding: 40px;
+    box-shadow: var(--shadow-deep);
+}
+
+.card-panel h2 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.casino-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.game-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--brand-bordeaux);
+}
+
+.game-thumbnail {
+    height: 150px;
+    background: linear-gradient(135deg, #0d223f 0%, #031124 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    word-wrap: break-word;
+    width: 100%;
+}
+
+.status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--neon-green);
+}
+
+.game-info {
+    padding: 24px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.game-info h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: var(--text-pure);
+}
+
+.game-info p {
+    font-size: 0.85rem;
+    color: var(--text-nav);
+}
+
+.prediction-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.drag-row {
+    background-color: var(--bg-elevated);
+    padding: 16px 20px;
+    border-radius: var(--radius-premium);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: var(--text-pure);
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.stats-table th, .stats-table td {
+    padding: 18px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.podium-hub {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    height: 220px;
+    margin-top: 50px;
+}
+
+.pillar {
+    background: var(--bg-elevated);
+    width: 125px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 25px;
+    position: relative;
+    border: 1px solid var(--border-subtle);
+}
+
+.pillar .p-name {
+    position: absolute;
+    top: -35px;
+    font-weight: 700;
+    color: white;
+}
+
+.pillar .p-num {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pillar.rank-1 {
+    height: 100%;
+    border-top: 3px solid var(--gold);
+}
+
+.pillar.rank-1 .p-num {
+    color: var(--gold);
+}
+
+.pillar.rank-2 {
+    height: 75%;
+    border-top: 3px solid #c0c0c0;
+}
+
+.pillar.rank-2 .p-num {
+    color: #c0c0c0;
+}
+
+.pillar.rank-3 {
+    height: 50%;
+    border-top: 3px solid #cd7f32;
+}
+
+.pillar.rank-3 .p-num {
+    color: #cd7f32;
+}
+
+/* SECCIÓN 7: AUTENTICACIÓN
+   Usado por: index.html (login), dashboard.html */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 20px;
+    background: radial-gradient(circle at center, #003775 0%, var(--bg-main) 100%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background-color: var(--bg-surface);
+    padding: 45px 40px;
+    border-radius: var(--radius-premium);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-deep);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* SECCIÓN 8: BIBLIOTECA - biblioteca.html
+   Usado por: biblioteca.html */
+.biblioteca-subnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-surface);
+    padding: 10px;
+    border-radius: var(--radius-premium);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 40px;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.pestañas-filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 12px;
+}
+
+.biblioteca-sector {
+    display: none;
+}
+
+.biblioteca-sector.active {
+    display: block;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+/* SECCIÓN 9: SALA EN ESPERA - ADMIN
+   Usado por: sala-espera-admin.html */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.topbar-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-topbar {
+    padding: 10px 18px;
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    color: var(--text-nav);
+    font-weight: 700;
+    font-size: 0.75rem;
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-topbar:hover {
+    color: var(--brand-bordeaux);
+    border-color: var(--brand-bordeaux);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 50px;
+    overflow: auto;
+    padding-bottom: 120px;
+}
+
+.sala-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.codigo-display {
+    background-color: var(--bg-main);
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    padding: 35px;
+    text-align: center;
+    margin: 20px 0 25px;
+}
+
+.codigo-grande {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    color: var(--brand-bordeaux);
+    margin-bottom: 15px;
+}
+
+.codigo-subtext {
+    font-size: 0.8rem;
+    color: var(--text-nav);
+}
+
+.btn-copiar {
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    color: var(--text-nav);
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-copiar:hover {
+    background-color: var(--bg-main);
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+}
+
+.participantes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.participante-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    font-size: 0.95rem;
+}
+
+.participante-nombre {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--text-pure);
+}
+
+.avatar-mini {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: white;
+}
+
+.badge-presente {
+    padding: 4px 12px;
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--neon-green);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--neon-green);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px 50px;
+    background-color: var(--bg-sidebar);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* SECCIÓN 10: INICIAR PODIO - iniciar-podio.html
+   Usado por: iniciar-podio.html */
+.posicion-radio {
+    display: none;
+}
+
+.podio-wrapper {
+    text-align: center;
+    margin: 60px 0;
+}
+
+.podio-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    align-items: flex-end;
+    margin-bottom: 50px;
+}
+
+.podio-posicion {
+    text-align: center;
+}
+
+.podio-numero {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-nav);
+}
+
+.podio-stand {
+    width: 140px;
+    height: 180px;
+    background-color: var(--bg-elevated);
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.avatar-grande {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: var(--gold);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+#pos-1:checked ~ .podio-wrapper #avatar-1,
+#pos-2:checked ~ .podio-wrapper #avatar-2,
+#pos-3:checked ~ .podio-wrapper #avatar-3 {
+    display: flex;
+}
+
+#pos-1:checked ~ .podio-wrapper #stand-1,
+#pos-2:checked ~ .podio-wrapper #stand-2,
+#pos-3:checked ~ .podio-wrapper #stand-3 {
+    background-color: rgba(229, 9, 20, 0.1);
+    border-color: var(--brand-bordeaux);
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.2);
+}
+
+.posicion-botones {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-posicion {
+    padding: 14px 28px;
+    background-color: var(--bg-elevated);
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    color: var(--text-pure);
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-posicion:hover {
+    border-color: var(--brand-bordeaux);
+    color: var(--brand-bordeaux);
+}
+
+#pos-1:checked ~ .posicion-botones .btn-pos-1,
+#pos-2:checked ~ .posicion-botones .btn-pos-2,
+#pos-3:checked ~ .posicion-botones .btn-pos-3 {
+    background-color: var(--brand-bordeaux);
+    color: white;
+    border-color: var(--brand-bordeaux);
+}
+
+/* SECCIÓN 11: LANDING / PÁGINA PÚBLICA
+   Usado por: landing.html (futuro) */
+.landing-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.landing-footer {
+    background-color: var(--bg-sidebar);
+    border-top: 1px solid var(--border-subtle);
+    padding: 70px 40px;
+    margin-top: 90px;
+}
+
+/* SECCIÓN 12: ANIMACIONES Y EFECTOS
+   Usado por: TODOS los archivos */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Extensión de SECCIÓN 13: DISTRIBUCIÓN DE FICHAS */
+
+.distribution-section {
+    margin-top: 60px;
+    margin-bottom: 50px;
+}
+
+.distribution-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-pure);
+}
+
+/* Card de Configuración */
+.distribution-config-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    padding: 30px;
+    margin-bottom: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 25px;
+    align-items: end;
+}
+
+.config-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item label {
+    font-size: 0.75rem;
+    color: var(--text-nav);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.info-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--brand-bordeaux);
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.config-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.config-input-wrapper label {
+    font-size: 0.75rem;
+    color: var(--text-nav);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.config-input-wrapper input {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-subtle);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: var(--radius-premium);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.config-input-wrapper input:focus {
+    outline: 1px solid var(--brand-bordeaux);
+}
+
+.distribution-config-card .btn-casino {
+    max-width: 280px;
+}
+
+/* Tabla de Distribución */
+.distribution-table-wrapper {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    padding: 30px;
+    overflow-x: auto;
+}
+
+.distribution-table-wrapper h3 {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: var(--text-pure);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.distribution-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.distribution-table thead {
+    background-color: rgba(229, 9, 20, 0.05);
+}
+
+.distribution-table th {
+    padding: 16px 12px;
+    text-align: center;
+    color: var(--text-nav);
+    font-weight: 700;
+    border-bottom: 2px solid var(--border-subtle);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.distribution-table th:first-child {
+    text-align: left;
+}
+
+.distribution-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    text-align: center;
+    color: var(--text-pure);
+    font-weight: 600;
+}
+
+.distribution-table td:first-child {
+    text-align: left;
+    color: var(--text-nav);
+    font-weight: 600;
+}
+
+.distribution-table tbody tr:hover {
+    background-color: rgba(229, 9, 20, 0.02);
+}
+
+.distribution-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.distribution-table td:last-child {
+    color: var(--brand-bordeaux);
+    font-weight: 700;
+}
+
+/* Chip Badges en tabla */
+.chip-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.chip-white-badge {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    color: #000;
+}
+
+.chip-red-badge {
+    background-color: #e63946;
+    color: #fff;
+}
+
+.chip-blue-badge {
+    background-color: #1d3557;
+    color: #fff;
+}
+
+.chip-green-badge {
+    background-color: #2a9d8f;
+    color: #fff;
+}
+
+.chip-black-badge {
+    background-color: #111111;
+    color: #fff;
+}
+
+/*Usado por: fichas.html */
+.chips-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.chip-setting-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.poker-chip-visual {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 4px dashed #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+}
+
+.chip-white { background-color: #ffffff; border-color: #ccc; }
+.chip-red { background-color: #e63946; }
+.chip-blue { background-color: #1d3557; }
+.chip-green { background-color: #2a9d8f; }
+.chip-black { background-color: #111111; }
+
+.chip-input-box {
+    flex-grow: 1;
+}
+
+.chip-input-box label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-nav);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.chip-input-box input {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-subtle);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.chip-input-box input:focus {
+    outline: 1px solid var(--brand-bordeaux);
+}
+
+/* ============================================================
+   MEDIA QUERIES - RESPONSIVE DESIGN
+   Adaptación para tablet y mobile
+   ============================================================ */
+
+/* TABLET (iPad y pantallas medianas) */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        padding: 30px 18px;
+    }
+
+    .workspace {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 40px 35px;
+    }
+
+    .brand-title {
+        margin-bottom: 40px;
+    }
+
+    .sidebar ul {
+        gap: 10px;
+    }
+
+    .sidebar ul li a {
+        font-size: 0.85rem;
+        padding: 10px 12px;
+    }
+
+    .casino-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .chips-container {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 18px;
+    }
+
+    .chip-setting-card {
+        padding: 16px;
+    }
+
+    .poker-chip-visual {
+        width: 45px;
+        height: 45px;
+        border-width: 3px;
+    }
+
+    .chip-input-box label {
+        font-size: 0.75rem;
+    }
+
+    .chip-input-box input {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    .sala-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        max-width: 100%;
+    }
+
+    .topbar {
+        padding: 15px 35px;
+    }
+
+    .main-content {
+        padding: 30px 35px;
+        padding-bottom: 120px;
+    }
+
+    .podio-container {
+        gap: 25px;
+    }
+
+    .podio-stand {
+        width: 110px;
+        height: 150px;
+    }
+
+    .avatar-grande {
+        width: 70px;
+        height: 70px;
+        font-size: 1.5rem;
+    }
+}
+
+/* MOBILE (celular) */
+@media (max-width: 768px) {
+    body {
+        font-size: 0.9rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Podio de pilares (usado en sala.html, etc.) */
+    .podium-hub {
+        gap: 12px;
+        height: 170px;
+        margin-top: 35px;
+    }
+
+    .pillar {
+        width: 90px;
+    }
+
+    .pillar .p-num {
+        font-size: 2.2rem;
+    }
+
+    .pillar .p-name {
+        font-size: 0.85rem;
+        top: -28px;
+    }
+
+    /* Sidebar se convierte en Bottom Navigation */
+    .sidebar {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0;
+        z-index: 200;
+        border-right: none;
+        border-top: 1px solid var(--border-subtle);
+        justify-content: space-around;
+        align-items: center;
+        background-color: var(--bg-sidebar);
+    }
+
+    /* Brand title desaparece en mobile */
+    .sidebar .brand-title {
+        display: none;
+    }
+
+    /* Logo text desaparece */
+    .sidebar .logo-text {
+        display: none;
+    }
+
+    /* Lista de links horizontal */
+    .sidebar ul {
+        display: flex;
+        flex-direction: row;
+        gap: 0;
+        flex: 1;
+        justify-content: space-around;
+        align-items: center;
+        padding: 0 10px;
+    }
+
+    .sidebar ul li a {
+        font-size: 0.75rem;
+        padding: 10px 8px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--text-nav);
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+        background-color: transparent;
+        color: var(--brand-bordeaux);
+    }
+
+    .sidebar ul li a.active {
+        border-left: none;
+        background: none;
+    }
+
+    /* Logout button en mobile */
+    .logout-btn {
+        margin-top: 0;
+        padding: 10px 12px;
+        font-size: 0.65rem;
+        border-radius: 8px;
+    }
+
+    .logout-btn:hover {
+        color: var(--brand-bordeaux);
+        border-color: rgba(229, 9, 20, 0.3);
+    }
+
+    /* Workspace se adapta */
+    .workspace {
+        margin-left: 0;
+        width: 100%;
+        padding: 25px 20px;
+        padding-bottom: 100px;
+    }
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    /* Chips Container - Mobile responsivo */
+    .chips-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+    }
+
+    .chip-setting-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px;
+    }
+
+    .poker-chip-visual {
+        width: 55px;
+        height: 55px;
+        border-width: 3px;
+        margin: 0 auto;
+    }
+
+    .chip-input-box {
+        width: 100%;
+    }
+
+    .chip-input-box label {
+        font-size: 0.7rem;
+        margin-bottom: 4px;
+    }
+
+    .chip-input-box input {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    /* Topbar */
+    .topbar {
+        padding: 12px 20px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .brand-title {
+        font-size: 1rem;
+        margin-bottom: 0;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .btn-topbar {
+        font-size: 0.7rem;
+        padding: 8px 12px;
+    }
+
+    /* Main content */
+    .main-content {
+        padding: 20px 20px;
+        padding-bottom: 130px;
+    }
+
+    .sala-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 100%;
+    }
+
+    /* Cards */
+    .card-panel {
+        padding: 25px;
+    }
+
+    .card-panel h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .view-header {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+    }
+
+    .live-badge {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+    }
+
+    /* Grids */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .casino-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    /* Biblioteca */
+    .biblioteca-subnav {
+        flex-direction: column;
+        padding: 15px;
+        gap: 12px;
+    }
+    
+    .pestañas-filtros {
+        width: 100%;
+        flex-wrap: wrap;
+        border-bottom: none;
+        padding-bottom: 0;
+        gap: 8px;
+    }
+
+    .btn-tab {
+        padding: 10px 16px;
+        font-size: 0.75rem;
+    }
+
+    .btn-action-crear {
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 0.75rem;
+    }
+
+    /* Podio */
+    .podio-container {
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .podio-posicion {
+        text-align: center;
+    }
+
+    .podio-numero {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .podio-stand {
+        width: 90px;
+        height: 120px;
+    }
+
+    .avatar-grande {
+        width: 60px;
+        height: 60px;
+        font-size: 1.3rem;
+    }
+
+    .posicion-botones {
+        gap: 10px;
+    }
+
+    .btn-posicion {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+    }
+
+    /* Participantes */
+    .participantes-list {
+        max-height: 400px;
+    }
+
+    .participante-row {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+
+    .avatar-mini {
+        width: 28px;
+        height: 28px;
+        font-size: 0.6rem;
+    }
+
+    .badge-presente {
+        padding: 3px 8px;
+        font-size: 0.65rem;
+    }
+
+    /* Código display */
+    .codigo-display {
+        padding: 25px;
+        margin: 15px 0 20px;
+    }
+
+    .codigo-grande {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+
+    .codigo-subtext {
+        font-size: 0.75rem;
+    }
+
+    .btn-copiar {
+        padding: 10px;
+        font-size: 0.75rem;
+    }
+
+    /* Action bar */
+    .action-bar {
+        padding: 15px 20px;
+        bottom: 0;
+        z-index: 150;
+    }
+
+    .btn-casino {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    /* Inputs */
+    input, select, .custom-textarea {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+    }
+
+    .form-box label {
+        font-size: 0.75rem;
+        margin-bottom: 8px;
+    }
+
+    /* Typo */
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    /* Prediction stack */
+    .prediction-stack {
+        gap: 10px;
+    }
+
+    .drag-row {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+
+    /* Stats table */
+    .stats-table th, .stats-table td {
+        padding: 12px 8px;
+        font-size: 0.85rem;
+    }
+}
+
+/* MEDIA QUERIES RESPONSIVAS PARA DISTRIBUCIÓN */
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .distribution-config-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .distribution-config-card .btn-casino {
+        max-width: 100%;
+    }
+
+    .distribution-table {
+        font-size: 0.85rem;
+    }
+
+    .distribution-table th,
+    .distribution-table td {
+        padding: 12px 8px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .distribution-section {
+        margin-top: 40px;
+        margin-bottom: 35px;
+    }
+
+    .distribution-section h2 {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .distribution-config-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .info-value {
+        font-size: 1.5rem;
+    }
+
+    .config-input-wrapper input {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+
+    .distribution-config-card .btn-casino {
+        padding: 12px;
+        font-size: 0.85rem;
+        max-width: 100%;
+    }
+
+    .distribution-table-wrapper {
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .distribution-table-wrapper h3 {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .distribution-table {
+        font-size: 0.8rem;
+    }
+
+    .distribution-table th {
+        padding: 10px 6px;
+        font-size: 0.65rem;
+    }
+
+    .distribution-table td {
+        padding: 10px 6px;
+        font-size: 0.8rem;
+    }
+
+    .chip-badge {
+        padding: 3px 6px;
+        font-size: 0.6rem;
+    }
+
+    .chips-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .chip-setting-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .poker-chip-visual {
+        width: 50px;
+        height: 50px;
+        border-width: 3px;
+        margin: 0 auto;
+    }
+
+    .chip-input-box {
+        width: 100%;
+    }
+
+    .chip-input-box label {
+        font-size: 0.65rem;
+        margin-bottom: 4px;
+    }
+
+    .chip-input-box input {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* CLASE NO-SIDEBAR PARA FICHAS.HTML */
+.app-layout.no-sidebar .workspace {
+    margin-left: 0;
+    width: 100%;
+    padding: 60px 50px;
+}
+
+.app-layout.no-sidebar {
+    display: flex;
+    justify-content: center;
+}
+
+/* Botón Volver */
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    color: var(--text-nav);
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-family: 'Rajdhani', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+}
+
+.btn-volver:hover {
+    color: var(--brand-bordeaux);
+    border-color: var(--brand-bordeaux);
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.2);
+}
+
+/* Media queries para btn-volver */
+@media (max-width: 1024px) {
+    .app-layout.no-sidebar .workspace {
+        padding: 40px 35px;
+    }
+
+    .btn-volver {
+        padding: 10px 18px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-layout.no-sidebar .workspace {
+        padding: 25px 20px;
+    }
+
+    .view-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .btn-volver {
+        width: 100%;
+        padding: 12px;
+        font-size: 0.75rem;
+        justify-content: center;
+    }
+}
+
+/* =============================================================================
+   CLASES QUE AGREGA O QUITA JAVASCRIPT
+   ========================================================================== */
+/* Oculta una tarjeta que no coincide con la búsqueda. */
+.game-card.oculto {
+    display: none;
+}
+
+/* Muestra el mensaje cuando el buscador no encuentra ningún juego. */
+.empty-search-msg.mostrar {
+    display: block;
+}
+
+/* Contador de caracteres de la descripción del juego nuevo. */
+#contador-descripcion {
+    color: var(--text-nav);
+}
+
+#contador-descripcion.contador-excedido {
+    color: #e05555;
+}
+
+/* Un mensaje de error pasa a verde cuando informa que todo salió bien. */
+.mensaje-error.mensaje-exito {
+    color: var(--neon-green);
+}
+
+/* Botón para marcar o quitar un juego de favoritos en la biblioteca. */
+.btn-favorito {
+    background-color: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-premium);
+    color: var(--gold);
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-favorito:hover {
+    border-color: var(--gold);
+}

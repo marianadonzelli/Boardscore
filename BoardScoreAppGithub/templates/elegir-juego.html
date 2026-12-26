@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Elegir Juego</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .picker-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 50px;
+            background-color: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .picker-close {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            padding: 12px 20px;
+            border-radius: var(--radius-premium);
+            font-weight: 700;
+            font-size: 0.8rem;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-nav);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .picker-close:hover {
+            color: var(--brand-bordeaux);
+            border-color: rgba(229, 9, 20, 0.3);
+        }
+
+        .picker-workspace {
+            padding: 50px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        /* Tabs CSS-only, igual que en biblioteca.html */
+        .tabs-container {
+            margin-bottom: 40px;
+        }
+
+        .biblioteca-subnav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .pestañas-filtros {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
+            width: 100%;
+        }
+
+        .btn-tab {
+            background: none;
+            border: none;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-nav);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tab:hover {
+            color: var(--text-pure);
+        }
+
+
+        .tab-radio {
+            display: none;
+        }
+
+
+        /* El tab asociado al radio checked tiene estilo activo */
+        #tab-todos:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="todos"],
+        #tab-fichas:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="fichas"],
+        #tab-favs:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="favs"],
+        #tab-creados:checked ~ .biblioteca-subnav .pestañas-filtros .btn-tab[data-tab="creados"] {
+            color: var(--brand-bordeaux);
+            border-bottom-color: var(--brand-bordeaux);
+        }
+
+        /* Sectores de contenido */
+        .picker-sector {
+            display: none;
+        }
+
+        #tab-todos:checked ~ #sector-todos,
+        #tab-fichas:checked ~ #sector-fichas,
+        #tab-favs:checked ~ #sector-favs,
+        #tab-creados:checked ~ #sector-creados {
+            display: block;
+        }
+
+        .game-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .picker-search {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px 18px;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            color: var(--text-pure);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            margin-bottom: 25px;
+        }
+
+        .game-card.oculto {
+            display: none;
+        }
+
+        .empty-search-msg {
+            display: none;
+            color: var(--text-nav);
+            font-size: 0.9rem;
+            padding: 10px 0 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .picker-workspace {
+                padding: 35px;
+            }
+
+            .casino-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .picker-topbar {
+                padding: 20px 24px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .picker-workspace {
+                padding: 24px;
+            }
+
+            .btn-tab {
+                padding: 12px 14px;
+                font-size: 0.75rem;
+                white-space: nowrap;
+            }
+
+            .picker-search {
+                max-width: 100%;
+            }
+
+            .casino-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="picker-topbar">
+        <div class="brand-title" style="margin-bottom: 0;">BOARD<span>SCORE</span></div>
+        <a href="{{ url_for('sala_espera', sala_id=sala.id) }}" class="picker-close">✕ Volver a la Sala de Espera</a>
+    </div>
+
+    <main class="picker-workspace">
+        <div class="view-header" style="border-bottom: none; margin-bottom: 30px;">
+            <div>
+                <h1>🎲 Elegir Juego</h1>
+                <p style="color: var(--text-nav); margin-top: 6px;">Seleccioná el juego para esta ronda de la mesa.</p>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <!-- Radios ocultos para controlar qué tab está activo -->
+            <input type="radio" id="tab-todos" name="game-tabs" class="tab-radio" checked>
+            <input type="radio" id="tab-fichas" name="game-tabs" class="tab-radio">
+            <input type="radio" id="tab-favs" name="game-tabs" class="tab-radio">
+            <input type="radio" id="tab-creados" name="game-tabs" class="tab-radio">
+
+           <!-- Botones de tabs -->
+            <div class="biblioteca-subnav">
+                <div class="pestañas-filtros">
+                    <label for="tab-todos" class="btn-tab" data-tab="todos">📚 TODOS LOS JUEGOS</label>
+                    <label for="tab-fichas" class="btn-tab" data-tab="fichas">🎰 JUEGOS CON FICHAS</label>
+                    <label for="tab-favs" class="btn-tab" data-tab="favs">⭐ MIS FAVORITOS</label>
+                    <label for="tab-creados" class="btn-tab" data-tab="creados">🛠️ CREADOS POR MÍ</label>
+                </div>
+            </div>
+            
+
+            <!-- SECTOR 1: TODOS LOS JUEGOS -->
+            <div id="sector-todos" class="picker-sector">
+                <h2 style="margin-bottom: 20px;">Todos los Juegos</h2>
+                <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                <div class="casino-grid" id="grid-todos">
+                    {% if biblioteca.todos %}
+                    {% for juego in biblioteca.todos %}
+                    {% include "_tarjeta_juego.html" %}
+                    {% endfor %}
+                    {% else %}
+                    <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                    {% endif %}
+                </div>
+                <p class="empty-search-msg" id="empty-todos">No encontramos ningún juego con ese nombre.</p>
+            </div>
+
+            <!-- SECTOR 2: JUEGOS CON FICHAS -->
+            <div id="sector-fichas" class="picker-sector">
+                <h2 style="margin-bottom: 20px;">Juegos con Fichas</h2>
+                <p style="font-size: 0.88rem; margin-bottom: 25px; color: var(--text-nav);">Al elegir uno de estos juegos, vas a configurar el valor y la cantidad de fichas por jugador antes de arrancar.</p>
+                <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                <div class="casino-grid" id="grid-fichas">
+                    {% if biblioteca.fichas %}
+                    {% for juego in biblioteca.fichas %}
+                    {% include "_tarjeta_juego.html" %}
+                    {% endfor %}
+                    {% else %}
+                    <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                    {% endif %}
+                </div>
+                <p class="empty-search-msg" id="empty-fichas">No encontramos ningún juego con ese nombre.</p>
+            </div>
+
+            <!-- SECTOR 3: FAVORITOS -->
+            <div id="sector-favs" class="picker-sector">
+                <h2 style="margin-bottom: 20px;">Tus Preferidos para Jugar</h2>
+                <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                <div class="casino-grid" id="grid-favs">
+                    {% if biblioteca.favs %}
+                    {% for juego in biblioteca.favs %}
+                    {% include "_tarjeta_juego.html" %}
+                    {% endfor %}
+                    {% else %}
+                    <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                    {% endif %}
+                </div>
+                <p class="empty-search-msg" id="empty-favs">No encontramos ningún juego con ese nombre.</p>
+            </div>
+
+            <!-- SECTOR 4: CREADOS POR MÍ -->
+            <div id="sector-creados" class="picker-sector">
+                <h2 style="margin-bottom: 20px;">Tus Creaciones Personalizadas</h2>
+                <input type="text" class="picker-search" placeholder="🔍 Buscar juego por nombre...">
+                <div class="casino-grid" id="grid-creados">
+                    {% if biblioteca.creados %}
+                    {% for juego in biblioteca.creados %}
+                    {% include "_tarjeta_juego.html" %}
+                    {% endfor %}
+                    {% else %}
+                    <p style="color: var(--text-nav);">Todavía no hay juegos en esta sección.</p>
+                    {% endif %}
+                </div>
+                <p class="empty-search-msg" id="empty-creados">No encontramos ningún juego con ese nombre.</p>
+            </div>
+        </div>
+
+    </main>
+    <!-- Al tocar una tarjeta, buscador.js completa este formulario y lo envía a Flask. -->
+    <form id="form-elegir-juego" action="{{ url_for('empezar_partida', sala_id=sala.id) }}" method="POST">
+        <input type="hidden" id="juego-elegido" name="juego_id" value="">
+    </form>
+
+    <script src="{{ url_for('static', filename='js/buscador.js') }}"></script>
+
+</body>
+</html>

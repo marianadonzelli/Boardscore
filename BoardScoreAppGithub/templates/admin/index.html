@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Inicio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL DEL ADMIN -->
+        {% set activo = "inicio" %}
+        {% include "admin/_menu_admin.html" %}
+
+        <!-- ESPACIO DE TRABAJO -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Panel de Administración</h1>
+                    <p class="page-subtitle">Un vistazo rápido a cómo está BoardScore hoy.</p>
+                </div>
+            </div>
+
+            <!-- NÚMEROS GENERALES -->
+            <div class="stats-grid">
+                <div class="stat-card stat-green">
+                    <div class="stat-label">Usuarios registrados</div>
+                    <div class="stat-value">{{ resumen.usuarios }}</div>
+                    <div class="stat-note">+{{ resumen.usuarios_semana }} esta semana</div>
+                </div>
+                <div class="stat-card stat-navy">
+                    <div class="stat-label">Salas abiertas ahora</div>
+                    <div class="stat-value">{{ resumen.salas }}</div>
+                    <div class="stat-note">{{ resumen.jugadores_en_salas }} jugadores en salas</div>
+                </div>
+                <div class="stat-card stat-gold">
+                    <div class="stat-label">Juegos en el catálogo</div>
+                    <div class="stat-value">{{ resumen.juegos }}</div>
+                    <div class="stat-note">{{ resumen.juegos_visibles }} visibles · {{ resumen.juegos - resumen.juegos_visibles }} ocultos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Juegos para revisar</div>
+                    <div class="stat-value">{{ cantidad_pendientes }}</div>
+                    <div class="stat-note">Creados por usuarios</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <!-- PENDIENTES -->
+                <div class="card-panel">
+                    <h2>📝 Pendientes de Revisar</h2>
+                    <div class="participantes-list">
+                        {% if pendientes %}
+                        {% for juego in pendientes %}
+                        <div class="participante-row">
+                            <div class="participante-nombre">
+                                <div class="avatar-mini" style="background-color: #3b82f6; text-transform: uppercase;">{{ juego.creador[:2] }}</div>
+                                {{ juego.nombre }}
+                            </div>
+                            <span class="pill pill-warn">Pendiente</span>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <p style="color: var(--text-nav);">No hay juegos esperando revisión. 🎉</p>
+                        {% endif %}
+                    </div>
+                    <a href="{{ url_for('admin_juegos_usuarios') }}" class="btn-casino btn-bordeaux section-gap">REVISAR JUEGOS</a>
+                </div>
+
+                <!-- SALAS ABIERTAS -->
+                <div class="card-panel">
+                    <h2>🚪 Salas Abiertas Ahora</h2>
+                    <div class="participantes-list">
+                        {% if salas[:5] %}
+                        {% for sala in salas[:5] %}
+                        <div class="participante-row">
+                            <div class="participante-nombre">{{ sala.nombre }}</div>
+                            <span class="codigo-mini">{{ sala.codigo }}</span>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <p style="color: var(--text-nav);">No hay salas abiertas.</p>
+                        {% endif %}
+                    </div>
+                    <a href="{{ url_for('admin_salas') }}" class="btn-casino btn-secundario section-gap">VER TODAS LAS SALAS</a>
+                </div>
+
+                <!-- ACCESOS RÁPIDOS -->
+                <div class="card-panel">
+                    <h2>⚡ Accesos Rápidos</h2>
+                    <div class="stack" style="gap: 14px;">
+                        <a href="{{ url_for('admin_juegos') }}" class="btn-casino btn-secundario">🎲 AGREGAR UN JUEGO</a>
+                        <a href="{{ url_for('admin_usuarios') }}" class="btn-casino btn-secundario">👥 VER USUARIOS</a>
+                        <a href="{{ url_for('admin_avatares') }}" class="btn-casino btn-secundario">😀 AGREGAR UN AVATAR</a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

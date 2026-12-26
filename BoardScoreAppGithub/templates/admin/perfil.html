@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Mi Perfil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL DEL ADMIN -->
+        {% set activo = "perfil" %}
+        {% include "admin/_menu_admin.html" %}
+
+        <!-- ESPACIO DE TRABAJO -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Mi Perfil</h1>
+                    <p class="page-subtitle">Tus datos de administrador y credenciales de acceso.</p>
+                </div>
+            </div>
+
+            <div class="stack" style="max-width: 640px;">
+
+                <!-- TARJETA DEL ADMIN -->
+                <div class="card-panel">
+                    <div class="profile-head">
+                        <div class="avatar-xl">{{ usuario.emoji }}</div>
+                        <div>
+                            <div class="profile-name">{{ session.get("usuario") }}</div>
+                            <p>{{ usuario.email }}</p>
+                            <span class="pill pill-warn" style="margin-top: 8px;">Administrador/a</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EDITAR DATOS -->
+                <div class="card-panel">
+                    <h2>👤 Datos del Administrador</h2>
+                    <form id="form-perfil" action="{{ url_for('admin_perfil') }}" method="POST" novalidate>
+                        <div class="form-box">
+                            <label for="usuario">Nombre</label>
+                            <input type="text" id="usuario" name="usuario" value="{{ usuario.usuario }}">
+                            <p id="error-usuario" class="mensaje-error">{{ errores.get('usuario', '') }}</p>
+                        </div>
+                        <div class="form-box">
+                            <label for="email">Mail</label>
+                            <input type="email" id="email" name="email" value="{{ usuario.email }}">
+                            <p id="error-email" class="mensaje-error">{{ errores.get('email', '') }}</p>
+                        </div>
+
+                        <h3 style="margin: 30px 0 6px;">🔒 Cambiar Contraseña</h3>
+                        <p class="form-hint" style="margin-bottom: 15px;">Opcional. Si no querés cambiarla, dejá estos campos vacíos.</p>
+                        <div class="form-box">
+                            <label for="contrasena">Contraseña Nueva</label>
+                            <input type="password" id="contrasena" name="contrasena" placeholder="Mínimo 8, con letras y números" autocomplete="new-password">
+                            <p id="error-contrasena" class="mensaje-error">{{ errores.get('contrasena', '') }}</p>
+                        </div>
+                        <div class="form-box">
+                            <label for="confirmar-contrasena">Confirmar Contraseña Nueva</label>
+                            <input type="password" id="confirmar-contrasena" name="confirmar-contrasena" placeholder="Repetí la contraseña nueva" autocomplete="new-password">
+                            <p id="error-confirmar-contrasena" class="mensaje-error">{{ errores.get('confirmar', '') }}{{ errores.get('general', '') }}</p>
+                        </div>
+
+                        <button type="submit" class="btn-casino btn-bordeaux">GUARDAR CAMBIOS</button>
+                        <p id="mensaje-perfil" class="form-hint mensaje-temporal" style="color: var(--neon-green);">{{ mensaje }}</p>
+                    </form>
+                </div>
+
+                <!-- CERRAR SESIÓN (en el celular es el único lugar donde aparece) -->
+                <a href="{{ url_for('logout') }}" class="btn-casino btn-secundario">CERRAR SESIÓN</a>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin/js/perfil.js') }}"></script>
+
+</body>
+</html>

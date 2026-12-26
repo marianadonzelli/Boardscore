@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Catálogo de Juegos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+    <style>
+        /* Pestañas solo con CSS: radios ocultos + labels */
+        .tab-radio {
+            display: none;
+        }
+
+        .admin-sector {
+            display: none;
+        }
+
+        #tab-catalogo:checked ~ #sector-catalogo,
+        #tab-nuevo:checked ~ #sector-nuevo,
+        #tab-editar:checked ~ #sector-editar {
+            display: block;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        #tab-catalogo:checked ~ .biblioteca-subnav label[for="tab-catalogo"],
+        #tab-nuevo:checked ~ .biblioteca-subnav label[for="tab-nuevo"],
+        #tab-editar:checked ~ .biblioteca-subnav label[for="tab-editar"] {
+            background: var(--bg-elevated);
+            color: var(--text-pure);
+            border-bottom: 2px solid var(--brand-bordeaux);
+            border-radius: 8px 8px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL DEL ADMIN -->
+        {% set activo = "juegos" %}
+        {% include "admin/_menu_admin.html" %}
+
+        <!-- ESPACIO DE TRABAJO -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Catálogo de Juegos</h1>
+                    <p class="page-subtitle">Los juegos que aparecen en la pestaña General de Elegir Juego, para todos los usuarios.</p>
+                </div>
+            </div>
+
+            <!-- PESTAÑAS -->
+            <div class="tabs-container">
+                <input type="radio" id="tab-catalogo" name="juegos-tabs" class="tab-radio" {% if pestana == 'catalogo' and not juego_editar %}checked{% endif %}>
+                <input type="radio" id="tab-nuevo" name="juegos-tabs" class="tab-radio" {% if pestana == 'nuevo' %}checked{% endif %}>
+                <input type="radio" id="tab-editar" name="juegos-tabs" class="tab-radio" {% if juego_editar %}checked{% endif %}>
+
+                <div class="biblioteca-subnav">
+                    <div class="pestañas-filtros">
+                        <label for="tab-catalogo" class="btn-tab">📚 CATÁLOGO</label>
+                    </div>
+                    <label for="tab-nuevo" class="btn-action-crear">＋ NUEVO JUEGO</label>
+                </div>
+
+                <!-- SECTOR 1: CATÁLOGO -->
+                <div id="sector-catalogo" class="admin-sector">
+                    <input type="text" id="buscador-juegos" class="search-admin" placeholder="🔍 Buscar juego por nombre...">
+                    <p id="mensaje-catalogo" class="form-hint mensaje-temporal" style="color: var(--neon-green);">{{ mensaje }}</p>
+                    <div class="casino-grid" id="grid-juegos">
+                        {% for juego in juegos %}
+                        <div class="game-card no-hover {% if not juego.visible %}game-oculto{% endif %}">
+                            <div class="game-thumbnail {% if juego.con_fichas %}thumb-fichas{% endif %}">
+                                <div class="status-badge-left" style="color: var(--gold);">{% if juego.con_fichas %}FICHAS{% else %}PODIO{% endif %}</div>
+                                <div class="status-badge badge-visibilidad {% if not juego.visible %}badge-apagado{% endif %}">{% if juego.visible %}VISIBLE{% else %}OCULTO{% endif %}</div>
+                                <div class="status-text">{{ juego.nombre_corto }}</div>
+                            </div>
+                            <div class="game-info">
+                                <h3>{{ juego.nombre }}</h3>
+                                <p>Usado en {{ juego.salas }} sala{% if juego.salas != 1 %}s{% endif %}</p>
+                                <div class="actions">
+                                    <a href="{{ url_for('admin_juegos', editar=juego.id) }}" class="btn-mini btn-editar">Editar</a>
+                                    <form class="form-visibilidad" action="{{ url_for('admin_visibilidad', juego_id=juego.id) }}" method="POST" data-nombre="{{ juego.nombre }}" data-visible="{{ 'si' if juego.visible else 'no' }}">
+                                        {% if juego.visible %}
+                                        <button type="submit" class="btn-mini btn-mini-danger btn-visibilidad">Ocultar</button>
+                                        {% else %}
+                                        <button type="submit" class="btn-mini btn-mini-ok btn-visibilidad">Mostrar</button>
+                                        {% endif %}
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <p class="empty-search-msg" id="sin-resultados-juegos">No encontramos ningún juego con ese nombre.</p>
+                </div>
+
+                <!-- SECTOR 2: NUEVO JUEGO -->
+                <div id="sector-nuevo" class="admin-sector">
+                    <div class="card-panel" style="max-width: 820px;">
+                        <h2 id="titulo-nuevo-juego">🛠️ Nuevo Juego</h2>
+                        {% set prefijo = "nuevo-juego" %}
+                        {% set juego = None %}
+                        {% include "admin/_form_juego.html" %}
+                    </div>
+                </div>
+
+                <!-- SECTOR 3: EDITAR JUEGO (se abre con el botón "Editar" de cada tarjeta) -->
+                <div id="sector-editar" class="admin-sector">
+                    <div class="card-panel" style="max-width: 820px;">
+                        {% if juego_editar %}
+                        <h2 id="titulo-editar-juego">✏️ Editar Juego: {{ juego_editar.nombre }}</h2>
+                        {% set prefijo = "editar-juego" %}
+                        {% set juego = juego_editar %}
+                        {% include "admin/_form_juego.html" %}
+                        {% else %}
+                        <h2 id="titulo-editar-juego">✏️ Editar Juego</h2>
+                        <p class="form-hint">Elegí un juego del catálogo con el botón «Editar».</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin/js/comun.js') }}"></script>
+    <script src="{{ url_for('static', filename='admin/js/juegos.js') }}"></script>
+
+</body>
+</html>

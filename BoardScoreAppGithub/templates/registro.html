@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Registro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-body">
+
+    <div class="auth-card">
+        <div>
+            <h2 style="font-size: 1.8rem; text-align: center; color: var(--text-pure); border: none; padding: 0; margin: 0;">CREAR PERFIL</h2>
+            <p style="text-align: center; font-size: 0.8rem; color: var(--text-nav); text-transform: uppercase; margin-top: 5px;">Alta de nuevo jugador de mesa</p>
+        </div>
+        
+        <form id="form-registro" action="{{ url_for('registro') }}" method="POST" novalidate>
+            <div class="form-box">
+                <label for="usuario">Alias / Nombre de Jugador</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Ej: ReyDelUno_99" value="{{ datos.get('usuario', '') }}">
+                <p id="error-usuario" class="mensaje-error">{{ errores.get('usuario', '') }}</p>
+            </div>
+            <div class="form-box">
+                <label for="email">Email Corporativo o Personal</label>
+                <input type="email" id="email" name="email" placeholder="tu@correo.com" value="{{ datos.get('email', '') }}">
+                <p id="error-email" class="mensaje-error">{{ errores.get('email', '') }}</p>
+            </div>
+            <div class="form-box">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" placeholder="Mínimo 8, con letras y números">
+                <p id="error-contrasena" class="mensaje-error">{{ errores.get('contrasena', '') }}</p>
+            </div>
+            <div class="form-box">
+                <label for="confirmar-contrasena">Confirmar Clave</label>
+                <input type="password" id="confirmar-contrasena" name="confirmar-contrasena" placeholder="Repetí tu contraseña">
+                <p id="error-confirmar-contrasena" class="mensaje-error">{{ errores.get('confirmar', '') }}</p>
+            </div>
+            
+            <button type="submit" class="btn-casino btn-bordeaux" style="margin-top: 10px;">DAR DE ALTA E INGRESAR</button>
+            <p class="mensaje-error" style="text-align: center;">{{ errores.get('general', '') }}</p>
+        </form>
+
+        <p style="text-align: center; font-size: 0.95rem; color: var(--text-nav);">
+            ¿Ya tenés cuenta? <a href="{{ url_for('login') }}" style="color: var(--text-pure); text-decoration: underline; font-weight: 600;">Iniciá sesión</a>
+        </p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/registro.js') }}"></script>
+
+</body>
+</html>

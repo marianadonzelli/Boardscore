@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL DEL ADMIN -->
+        {% set activo = "usuarios" %}
+        {% include "admin/_menu_admin.html" %}
+
+        <!-- ESPACIO DE TRABAJO -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Usuarios</h1>
+                    <p class="page-subtitle">Todos los jugadores registrados en BoardScore.</p>
+                </div>
+            </div>
+
+            <div class="info-note">
+                <span>💡</span>
+                <div>Un usuario bloqueado no puede iniciar sesión ni unirse a salas. Sus partidas anteriores se mantienen en los resultados de los demás.</div>
+            </div>
+
+            <div class="card-panel">
+                <h2>👥 Jugadores Registrados ({{ cantidad_jugadores }})</h2>
+                <input type="text" id="buscador-usuarios" class="search-admin" placeholder="🔍 Buscar por alias o mail...">
+                <p id="mensaje-usuarios" class="form-hint mensaje-temporal" style="color: var(--neon-green);">{{ mensaje }}</p>
+                <div class="table-wrap">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Mail</th>
+                                <th>Registro</th>
+                                <th>Partidas</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-usuarios">
+                            {% for jugador in jugadores %}
+                            <tr class="fila-usuario" data-alias="{{ jugador.usuario }}" data-mail="{{ jugador.email }}">
+                                <td>
+                                    <div class="cell-user">
+                                        <div class="avatar-mini" style="background-color: var(--bg-elevated);">{{ jugador.emoji }}</div>
+                                        {{ jugador.usuario }}
+                                    </div>
+                                </td>
+                                <td class="td-muted">{{ jugador.email }}</td>
+                                <td class="td-muted">{{ jugador.fecha_registro.strftime("%d/%m/%Y") }}</td>
+                                <td>{{ jugador.partidas }}</td>
+                                {% if jugador.activo %}
+                                <td><span class="pill pill-ok estado-usuario">Activo</span></td>
+                                {% else %}
+                                <td><span class="pill pill-danger estado-usuario">Bloqueado</span></td>
+                                {% endif %}
+                                <td>
+                                    <form class="form-bloqueo" action="{{ url_for('admin_estado_usuario', usuario_id=jugador.id) }}" method="POST" data-alias="{{ jugador.usuario }}">
+                                        {% if jugador.activo %}
+                                        <input type="hidden" name="accion" value="bloquear">
+                                        <button type="submit" class="btn-mini btn-mini-danger btn-bloqueo">Bloquear</button>
+                                        {% else %}
+                                        <input type="hidden" name="accion" value="desbloquear">
+                                        <button type="submit" class="btn-mini btn-mini-ok btn-bloqueo">Desbloquear</button>
+                                        {% endif %}
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty-search-msg" id="sin-resultados-usuarios">No encontramos ningún usuario con ese alias o mail.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin/js/comun.js') }}"></script>
+    <script src="{{ url_for('static', filename='admin/js/usuarios.js') }}"></script>
+
+</body>
+</html>

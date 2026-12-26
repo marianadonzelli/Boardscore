@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore - Configuración de Fichas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <div class="app-layout no-sidebar">
+
+
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>⚙️ Configuración de Fichas</h1>
+                    <p style="color: var(--text-nav); margin-top: 6px;">{{ juego.nombre }} — Asigná el valor monetario o de puntos para cada color de ficha de la mesa.</p>
+                </div>
+                <a href="{{ url_for('elegir_juego', sala_id=sala.id) }}" class="btn-volver">← VOLVER A ELEGIR JUEGO</a>
+            </div>
+
+
+            <form id="form-fichas" action="{{ url_for('configurar_fichas', sala_id=sala.id) }}" method="POST" novalidate>
+                <input type="hidden" name="sala_id" value="{{ sala.id }}">
+                <input type="hidden" name="juego_id" value="{{ juego.id }}">
+
+                <!-- SECCIÓN 1: VALORES DE FICHAS -->
+                <div class="chips-container">
+                    {% for ficha in fichas %}
+                    <div class="chip-setting-card">
+                        <div class="poker-chip-visual chip-{{ ficha.clase }}"></div>
+                        <div class="chip-input-box">
+                            <label for="val-{{ ficha.codigo }}">Valor Ficha {{ ficha.color }}</label>
+                            <input type="number" id="val-{{ ficha.codigo }}" name="val_{{ ficha.codigo }}" value="{{ datos.get('val_' + ficha.codigo, '') }}" min="1" step="1">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <p id="error-fichas" class="mensaje-error">{{ errores.fichas }}</p>
+
+                <!-- SECCIÓN 2: REPARTICIÓN DE FICHAS -->
+                <div class="distribution-section">
+                    <h2 style="margin-bottom: 30px;">📊 Repartición de Fichas</h2>
+
+                    <!-- Card de Configuración -->
+                    <div class="distribution-config-card">
+                        <div class="config-info">
+                            <div class="info-item">
+                                <label>Participantes en la sala:</label>
+                                <span class="info-value" id="cantidad-participantes">{{ cantidad_participantes }}</span>
+                            </div>
+                        </div>
+
+                        <div class="config-input-wrapper">
+                            <label for="dinero_participante">Dinero por participante ($)</label>
+                            <input type="number" id="dinero_participante" name="dinero_participante" value="{{ datos.get('dinero_participante', '') }}" min="1" step="1">
+                            <p id="error-dinero" class="mensaje-error">{{ errores.dinero }}</p>
+                        </div>
+
+                        <!-- data-ruta: la ruta de Flask que calcula el reparto (fichas.js la usa con fetch). -->
+                        <button type="button" id="btn-calcular" class="btn-casino btn-bordeaux" style="cursor: pointer;" data-ruta="{{ url_for('calcular_fichas') }}">CALCULAR DISTRIBUCIÓN</button>
+                    </div>
+
+                    <!-- Tabla de Distribución: la arma Python (Jinja) y llega con fetch -->
+                    <div class="distribution-table-wrapper">
+                        <h3>Preview de Distribución</h3>
+                        <table class="distribution-table">
+                            <thead>
+                                <tr>
+                                    <th>Participante</th>
+                                    {% for ficha in fichas %}
+                                    <th><span class="chip-badge chip-{{ ficha.clase }}-badge">{{ ficha.color }}</span></th>
+                                    {% endfor %}
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-distribucion">
+                                {% include "_reparto_fichas.html" %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <button type="submit" class="btn-casino btn-bordeaux" style="max-width: 300px; cursor: pointer; margin: 30px auto 0; display: block;">CONFIRMAR Y EMPEZAR</button>
+                <p id="error-confirmar" class="mensaje-error" style="text-align: center;">{{ error_confirmar }}</p>
+            </form>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/fichas.js') }}"></script>
+
+</body>
+</html>

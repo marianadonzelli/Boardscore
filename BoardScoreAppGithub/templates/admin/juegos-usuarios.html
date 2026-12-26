@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoardScore Admin - Juegos de Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+    <style>
+        /* Pestañas solo con CSS: radios ocultos + labels */
+        .tab-radio {
+            display: none;
+        }
+
+        .admin-sector {
+            display: none;
+        }
+
+        #tab-pendientes:checked ~ #sector-pendientes,
+        #tab-revisados:checked ~ #sector-revisados {
+            display: block;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        #tab-pendientes:checked ~ .biblioteca-subnav label[for="tab-pendientes"],
+        #tab-revisados:checked ~ .biblioteca-subnav label[for="tab-revisados"] {
+            background: var(--bg-elevated);
+            color: var(--text-pure);
+            border-bottom: 2px solid var(--brand-bordeaux);
+            border-radius: 8px 8px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- BARRA LATERAL DEL ADMIN -->
+        {% set activo = "juegos-usuarios" %}
+        {% include "admin/_menu_admin.html" %}
+
+        <!-- ESPACIO DE TRABAJO -->
+        <main class="workspace">
+            <div class="view-header">
+                <div>
+                    <h1>Juegos de Usuarios</h1>
+                    <p class="page-subtitle">Juegos que crearon los jugadores en su biblioteca.</p>
+                </div>
+            </div>
+
+            <div class="info-note">
+                <span>💡</span>
+                <div>Los juegos que crea un jugador solo aparecen en su biblioteca ("Creados por mí"). Si aprobás uno, pasa al <strong>Catálogo de Juegos</strong> y lo pueden elegir todos.</div>
+            </div>
+
+            <!-- PESTAÑAS -->
+            <div class="tabs-container">
+                <input type="radio" id="tab-pendientes" name="revision-tabs" class="tab-radio" checked>
+                <input type="radio" id="tab-revisados" name="revision-tabs" class="tab-radio">
+
+                <div class="biblioteca-subnav">
+                    <div class="pestañas-filtros">
+                        <label for="tab-pendientes" class="btn-tab">⏳ PENDIENTES (<span id="contador-pendientes">{{ cantidad_pendientes }}</span>)</label>
+                        <label for="tab-revisados" class="btn-tab">✓ REVISADOS</label>
+                    </div>
+                </div>
+
+                <!-- SECTOR 1: PENDIENTES -->
+                <div id="sector-pendientes" class="admin-sector">
+                    <p id="mensaje-revision" class="form-hint mensaje-temporal" style="color: var(--neon-green); margin-bottom: 15px;">{{ mensaje }}</p>
+                    <div class="dashboard-grid" id="lista-pendientes">
+                        {% for juego in pendientes %}
+                        <div class="card-panel tarjeta-pendiente">
+                            <h2>{{ juego.nombre }}</h2>
+                            <p class="form-hint" style="margin-top: -15px; margin-bottom: 18px;">Creado por <strong style="color: var(--text-pure);">{{ juego.creador }}</strong> · {% if juego.con_fichas %}Modo Fichas{% else %}Modo Podio{% endif %}</p>
+                            <p style="margin-bottom: 25px;">{{ juego.descripcion or "Sin descripción." }}</p>
+                            <div class="actions">
+                                <form class="form-revision" action="{{ url_for('admin_revisar', juego_id=juego.id) }}" method="POST" data-nombre="{{ juego.nombre }}" data-creador="{{ juego.creador }}">
+                                    <input type="hidden" name="accion" value="aprobar">
+                                    <button type="submit" class="btn-mini btn-mini-primary btn-aprobar">✓ Aprobar para el catálogo</button>
+                                </form>
+                                <form class="form-revision" action="{{ url_for('admin_revisar', juego_id=juego.id) }}" method="POST" data-nombre="{{ juego.nombre }}" data-creador="{{ juego.creador }}">
+                                    <input type="hidden" name="accion" value="rechazar">
+                                    <button type="submit" class="btn-mini btn-mini-danger btn-rechazar">✕ Rechazar</button>
+                                </form>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="card-panel {% if pendientes %}oculto{% endif %}" id="sin-pendientes" style="text-align: center;">
+                        <h2 style="justify-content: center;">🎉 Todo al día</h2>
+                        <p>No hay juegos esperando revisión.</p>
+                    </div>
+                </div>
+
+                <!-- SECTOR 2: REVISADOS -->
+                <div id="sector-revisados" class="admin-sector">
+                    <div class="card-panel">
+                        <h2>📋 Historial de Revisiones</h2>
+                        <div class="table-wrap">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th>Juego</th>
+                                        <th>Creado por</th>
+                                        <th>Modo</th>
+                                        <th>Revisado</th>
+                                        <th>Resultado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-revisados">
+                                    {% if revisados %}
+                                    {% for juego in revisados %}
+                                    <tr>
+                                        <td><strong>{{ juego.nombre }}</strong></td>
+                                        <td>{{ juego.creador }}</td>
+                                        <td class="td-muted">{% if juego.con_fichas %}Fichas{% else %}Podio{% endif %}</td>
+                                        <td class="td-muted">{% if juego.fecha_revision %}{{ juego.fecha_revision.strftime("%d/%m/%Y") }}{% else %}—{% endif %}</td>
+                                        {% if juego.estado_revision == "aprobado" %}
+                                        <td><span class="pill pill-ok">Aprobado</span></td>
+                                        {% else %}
+                                        <td><span class="pill pill-danger">Rechazado</span></td>
+                                        {% endif %}
+                                    </tr>
+                                    {% endfor %}
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="5" class="td-muted">Todavía no se revisó ningún juego.</td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin/js/comun.js') }}"></script>
+    <script src="{{ url_for('static', filename='admin/js/juegos-usuarios.js') }}"></script>
+
+</body>
+</html>
